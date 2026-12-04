@@ -2,30 +2,37 @@
 
 Single source of truth for theming **Alacritty**, **WezTerm**, **tmux**, **Neovim**, **Starship**, **Superfile**, **K9s**, **Sofka**, and **htop**.
 
-## Usage
+## Interactive Theme Studio TUI
+
+```bash
+theme ui        # or: theme tui / theme studio / theme-tui
+```
+
+- **Browse & live-switch**: `↑`/`↓` or `j`/`k` navigates themes and applies them in real time (`v` toggles live sync, `Enter` applies immediately, `u` reverts to your starting theme, `/` filters).
+- **Create & write themes**:
+  - `n` opens the New Theme dialog (name, display name, clone base, dark/light) and launches the built-in **Theme Editor**.
+  - `e` edits the highlighted theme in the built-in editor (`Enter` edits a hex color/field, `[` / `]` darkens/lightens by 6%, `a` auto-derives surfaces & ANSI 0–15 from core colors, `s` saves & applies live, `O` opens the TOML file in `nvim`).
+  - `d` deletes a palette (with confirmation).
+- **Transparency**: `t` toggles transparency everywhere; `+` / `-` adjusts opacity.
+
+## CLI Usage
 
 ```bash
 # Show active theme and transparency state
-~/.config/themes/bin/theme status
+theme status
 
 # List available palettes
-~/.config/themes/bin/theme list
+theme list
 
 # Switch theme across all 9 components
-~/.config/themes/bin/theme gruvbox-dark
+theme gruvbox-dark
 
 # Toggle or set shared background transparency
-~/.config/themes/bin/theme transparent toggle
-~/.config/themes/bin/theme transparent on --opacity 0.92
+theme transparent toggle
+theme transparent on --opacity 0.92
 
 # Re-apply current.toml after editing a palette file
-~/.config/themes/bin/theme apply
+theme apply
 ```
 
-To expose `theme`, `themes`, and `toggle-transparency` in your shell, source [shell.sh](file:///home/zahaan/.config/themes/shell.sh) from `~/.bashrc` or copy it into `~/.aliases.d/`.
-
-## Adding a New Theme
-
-1. Copy any file in `palettes/` (for example `palettes/solarized-osaka.toml`) to `palettes/<name>.toml`.
-2. Update `[meta]`, `[colors]`, `[ansi]`, and `[tools]`.
-3. Run `~/.config/themes/bin/theme <name>`.
+[shell.sh](file:///home/zahaan/.config/themes/shell.sh) is sourced from `~/.bashrc` so `theme`, `theme-tui`, `themes`, and `toggle-transparency` are directly on `PATH`.

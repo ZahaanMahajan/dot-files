@@ -376,21 +376,23 @@ set -g status-right "\\
 #[fg={c['on_accent']},bg={c['blue']},bold] #h \\
 "
 
-setw -g window-status-activity-style "underscore,fg={c['fg']},bg={status_bg}"
+setw -g window-status-activity-style "bold,fg={c['cyan']},bg={status_bg}"
+setw -g window-status-bell-style "bold,fg={c['red']},bg={status_bg}"
 setw -g window-status-separator ""
 setw -g window-status-style "NONE,fg={c['fg_muted']},bg={status_bg}"
+setw -g window-status-current-style "NONE,fg={c['fg']},bg={status_bg}"
 
 setw -g window-status-format "\\
-#[fg={status_bg},bg={status_bg}]\\
+#[fg={status_bg},bg={status_bg},nobold,nounderscore,noitalics]\\
 #[default] #I  #{{b:pane_current_path}} \\
 #[fg={status_bg},bg={status_bg},nobold,nounderscore,noitalics]"
 
 setw -g window-status-current-format "\\
-#[fg={status_bg},bg={c['bg_alt']}]\\
-#[fg={c['yellow']},bg={c['bg_alt']},bold] #I \\
-#[fg={c['bg_alt']},bg={c['yellow']}]\\
-#[fg={c['on_accent']},bg={c['yellow']},bold] #{{b:pane_current_path}} \\
-#[fg={c['yellow']},bg={status_bg},nobold]"
+#[fg={status_bg},bg={c['bg_alt']},nobold,nounderscore,noitalics]\\
+#[fg={c['yellow']},bg={c['bg_alt']},bold,nounderscore] #I \\
+#[fg={c['bg_alt']},bg={c['yellow']},nobold,nounderscore,noitalics]\\
+#[fg={c['on_accent']},bg={c['yellow']},bold,nounderscore] #{{b:pane_current_path}} \\
+#[fg={c['yellow']},bg={status_bg},nobold,nounderscore,noitalics]"
 """
 
 
@@ -466,7 +468,7 @@ code_syntax_highlight = "{syntax}"
 full_screen_fg = "{c['fg_emphasis']}"
 full_screen_bg = "{c['bg']}"
 
-gradient_color = ["{c['blue']}", "{c['magenta']}"]
+gradient_color = ["{c['blue']}", "{c['violet']}"]
 directory_icon_color = "{c['cyan']}"
 
 file_panel_fg = "{c['fg_emphasis']}"
@@ -475,8 +477,8 @@ file_panel_border = "{c['border']}"
 file_panel_border_active = "{c['border_active']}"
 file_panel_top_directory_icon = "{c['cyan']}"
 file_panel_top_path = "{c['blue']}"
-file_panel_item_selected_fg = "{c['fg_bright']}"
-file_panel_item_selected_bg = "{c['bg_alt']}"
+file_panel_item_selected_fg = "{c['cyan']}"
+file_panel_item_selected_bg = "{c['bg_highlight']}"
 
 footer_fg = "{c['fg_emphasis']}"
 footer_bg = "{c['bg']}"
@@ -487,9 +489,9 @@ sidebar_fg = "{c['fg_emphasis']}"
 sidebar_bg = "{c['bg']}"
 sidebar_title = "{c['cyan']}"
 sidebar_border = "{c['bg_alt']}"
-sidebar_border_active = "{c['magenta']}"
-sidebar_item_selected_fg = "{c['blue']}"
-sidebar_item_selected_bg = "{c['bg_alt']}"
+sidebar_border_active = "{c['red']}"
+sidebar_item_selected_fg = "{c['cyan']}"
+sidebar_item_selected_bg = "{c['bg_highlight']}"
 sidebar_divider = "{c['border']}"
 
 modal_fg = "{c['fg_emphasis']}"
@@ -648,6 +650,84 @@ def update_htop_config(config_path: Path, palette: Palette, dry_run: bool) -> No
     _write_text(config_path, text, dry_run=dry_run)
 
 
+def _toml_str(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
+def render_palette_toml(palette: Palette) -> str:
+    """Serialize a validated Palette back into canonical palette TOML."""
+    if not THEME_NAME_RE.match(palette.name) or ".." in palette.name:
+        raise ThemeError(f"Invalid theme name {palette.name!r}")
+    if palette.variant not in ("dark", "light"):
+        raise ThemeError(f"meta.variant must be 'dark' or 'light', got {palette.variant!r}")
+    if len(palette.ansi_normal) != 8 or len(palette.ansi_bright) != 8:
+        raise ThemeError("ansi.normal and ansi.bright must each contain 8 colors")
+
+    colors = {k: _validate_hex(palette.colors.get(k), f"{palette.name}.colors.{k}") for k in REQUIRED_COLORS}
+    normal = [_validate_hex(c, f"{palette.name}.ansi.normal[{i}]") for i, c in enumerate(palette.ansi_normal)]
+    bright = [_validate_hex(c, f"{palette.name}.ansi.bright[{i}]") for i, c in enumerate(palette.ansi_bright)]
+
+    normal_str = ", ".join(f'"{c}"' for c in normal)
+    bright_str = ", ".join(f'"{c}"' for c in bright)
+
+    lines = [
+        "[meta]",
+        f"name = {_toml_str(palette.name)}",
+        f"display_name = {_toml_str(palette.display_name or palette.name)}",
+        f"variant = {_toml_str(palette.variant)}",
+        "",
+        "[colors]",
+        f'bg = "{colors["bg"]}"',
+        f'bg_alt = "{colors["bg_alt"]}"',
+        f'bg_highlight = "{colors["bg_highlight"]}"',
+        f'bg_crust = "{colors["bg_crust"]}"',
+        "",
+        f'fg = "{colors["fg"]}"',
+        f'fg_emphasis = "{colors["fg_emphasis"]}"',
+        f'fg_bright = "{colors["fg_bright"]}"',
+        f'fg_muted = "{colors["fg_muted"]}"',
+        f'fg_subtle = "{colors["fg_subtle"]}"',
+        f'on_accent = "{colors["on_accent"]}"',
+        "",
+        f'cursor = "{colors["cursor"]}"',
+        f'cursor_text = "{colors["cursor_text"]}"',
+        f'selection_bg = "{colors["selection_bg"]}"',
+        f'selection_fg = "{colors["selection_fg"]}"',
+        f'border = "{colors["border"]}"',
+        f'border_active = "{colors["border_active"]}"',
+        "",
+        f'red = "{colors["red"]}"',
+        f'orange = "{colors["orange"]}"',
+        f'yellow = "{colors["yellow"]}"',
+        f'green = "{colors["green"]}"',
+        f'cyan = "{colors["cyan"]}"',
+        f'blue = "{colors["blue"]}"',
+        f'violet = "{colors["violet"]}"',
+        f'magenta = "{colors["magenta"]}"',
+        "",
+        "[ansi]",
+        f"normal = [{normal_str}]",
+        f"bright = [{bright_str}]",
+        "",
+        "[tools]",
+    ]
+    for key in ("nvim_plugin", "nvim_colorscheme", "superfile_syntax", "sofka_skin"):
+        lines.append(f"{key} = {_toml_str(palette.tools.get(key, ''))}")
+    for key, val in sorted(palette.tools.items()):
+        if key not in ("nvim_plugin", "nvim_colorscheme", "superfile_syntax", "sofka_skin"):
+            lines.append(f"{key} = {_toml_str(val)}")
+    return "\n".join(lines) + "\n"
+
+
+def save_palette(palette: Palette, dry_run: bool = False) -> Path:
+    """Validate and write a Palette to themes/palettes/<name>.toml."""
+    content = render_palette_toml(palette)
+    path = PALETTES_DIR / f"{palette.name}.toml"
+    _write_text(path, content, dry_run=dry_run)
+    return path
+
+
 def _reload_live_tools(config_root: Path, dry_run: bool) -> None:
     if dry_run:
         return
@@ -659,7 +739,12 @@ def _reload_live_tools(config_root: Path, dry_run: bool) -> None:
     if tmux_conf.exists():
         probe = subprocess.run(["tmux", "list-sessions"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if probe.returncode == 0:
-            subprocess.run(["tmux", "source-file", str(tmux_conf)], check=False)
+            subprocess.run(
+                ["tmux", "source-file", str(tmux_conf)],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
 
 
 def apply_theme(state: ThemeState, dry_run: bool = False) -> Palette:
@@ -738,6 +823,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_trans.add_argument("--opacity", type=float, default=None)
     p_trans.add_argument("--dry-run", action="store_true")
 
+    sub.add_parser("tui", aliases=["ui", "studio"], help="Launch the interactive Theme Studio TUI.")
+
     return parser
 
 
@@ -753,11 +840,16 @@ def _resolve_transparency(current: bool, flag: str | None) -> bool:
 
 def _run(argv: list[str] | None = None) -> int:
     raw = list(sys.argv[1:] if argv is None else argv)
-    known_cmds = {"status", "list", "apply", "set", "transparent", "-h", "--help"}
+    known_cmds = {"status", "list", "apply", "set", "transparent", "tui", "ui", "studio", "-h", "--help"}
     if raw and raw[0] not in known_cmds and not raw[0].startswith("-"):
         raw = ["set", *raw]
 
     args = build_parser().parse_args(raw)
+    if args.command in ("tui", "ui", "studio"):
+        import tui
+
+        return tui.run_tui()
+
     state = load_state()
 
     if args.command in (None, "status"):
@@ -816,4 +908,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    sys.modules.setdefault("apply", sys.modules[__name__])
     raise SystemExit(main())

@@ -66,3 +66,8 @@
 - [x] Verify TOML/YAML/Lua syntax and `theme set` across all 6 palettes.
 - [x] Verify `sofka info --offline` (zero validation warnings across all 6 themes), `starship print-config` & `starship prompt`, `tmux` config load, `wezterm show-keys`, `nvim` headless `zahaan.theme` execution, transparency toggle, and `htoprc` `color_scheme` switching.
 - [x] User step (outside `/home/zahaan/.config`): source `~/.config/themes/shell.sh` from `~/.bashrc` (and remove stale `toggle-transparency()` from `~/.aliases.d/21-extras.sh`).
+
+### Phase 7 — Interactive Theme Studio TUI
+- [x] Add `render_palette_toml` / `save_palette` and `tui`/`ui`/`studio` subcommands to `themes/apply.py` (with quiet live reload during TUI).
+- [x] Implement zero-dependency 24-bit TrueColor TUI (`themes/tui.py`, `themes/bin/theme-tui`) with selectable palette list, live terminal sync (debounced `j/k` + `Enter` + `u` undo), transparency/opacity controls, New Theme modal (`n`), built-in field/hex editor (`e`, `[`/`]` shade nudges, `a` auto-derive), `$EDITOR` (`O`) handoff, and delete confirmation (`d`).
+- [x] Verify headless render geometry, editor round-trip, and live PTY interaction (`theme tui`).
