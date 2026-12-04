@@ -96,47 +96,174 @@ end
 function M.apply_fallback_highlights(t)
 	local c = t.colors
 	local bg = t.transparent and "NONE" or c.bg
+	local bg_alt = t.transparent and "NONE" or c.bg_alt
 	local hl = vim.api.nvim_set_hl
 
 	vim.cmd("highlight clear")
 	if vim.fn.exists("syntax_on") == 1 then
 		vim.cmd("syntax reset")
 	end
-	vim.g.colors_name = "zahaan-fallback"
+	vim.g.colors_name = "zahaan-palette"
 
+	-- Core UI & editor surfaces
 	hl(0, "Normal", { fg = c.fg, bg = bg })
+	hl(0, "NormalNC", { fg = c.fg, bg = bg })
+	hl(0, "SignColumn", { fg = c.fg_muted, bg = bg })
+	hl(0, "EndOfBuffer", { fg = c.bg_alt, bg = bg })
+	hl(0, "CursorLine", { bg = c.bg_alt })
+	hl(0, "CursorColumn", { bg = c.bg_alt })
+	hl(0, "ColorColumn", { bg = c.bg_alt })
+	hl(0, "LineNr", { fg = c.fg_muted, bg = bg })
+	hl(0, "CursorLineNr", { fg = c.yellow, bg = bg, bold = true })
+	hl(0, "Folded", { fg = c.fg_subtle, bg = bg_alt, italic = true })
+	hl(0, "FoldColumn", { fg = c.fg_muted, bg = bg })
+	hl(0, "Visual", { fg = c.selection_fg, bg = c.selection_bg })
+	hl(0, "Search", { fg = c.on_accent, bg = c.yellow })
+	hl(0, "IncSearch", { fg = c.on_accent, bg = c.orange, bold = true })
+	hl(0, "CurSearch", { fg = c.on_accent, bg = c.orange, bold = true })
+	hl(0, "MatchParen", { fg = c.yellow, bg = c.bg_highlight, bold = true })
+	hl(0, "WinSeparator", { fg = c.border, bg = bg })
+	hl(0, "Directory", { fg = c.blue, bold = true })
+	hl(0, "Title", { fg = c.cyan, bold = true })
+	hl(0, "Question", { fg = c.green, bold = true })
+	hl(0, "MoreMsg", { fg = c.cyan })
+	hl(0, "ErrorMsg", { fg = c.red, bold = true })
+	hl(0, "WarningMsg", { fg = c.yellow, bold = true })
+	hl(0, "NonText", { fg = c.fg_muted })
+	hl(0, "SpecialKey", { fg = c.fg_muted })
+	hl(0, "Whitespace", { fg = c.bg_highlight })
+
+	-- Popup & tabline
+	hl(0, "Pmenu", { fg = c.fg, bg = bg_alt })
+	hl(0, "PmenuSel", { fg = c.on_accent, bg = c.blue, bold = true })
+	hl(0, "PmenuSbar", { bg = c.bg_alt })
+	hl(0, "PmenuThumb", { bg = c.border_active })
+	hl(0, "TabLine", { fg = c.fg_muted, bg = c.bg_crust })
+	hl(0, "TabLineFill", { bg = c.bg_crust })
+	hl(0, "TabLineSel", { fg = c.on_accent, bg = c.blue, bold = true })
+
+	-- Diffs
+	hl(0, "DiffAdd", { fg = c.green, bg = c.bg_alt })
+	hl(0, "DiffChange", { fg = c.blue, bg = c.bg_alt })
+	hl(0, "DiffDelete", { fg = c.red, bg = c.bg_alt })
+	hl(0, "DiffText", { fg = c.yellow, bg = c.bg_highlight, bold = true })
+
+	-- Standard Vim syntax
 	hl(0, "Comment", { fg = c.fg_muted, italic = true })
-	hl(0, "Constant", { fg = c.cyan })
+	hl(0, "Constant", { fg = c.orange })
 	hl(0, "String", { fg = c.green })
 	hl(0, "Character", { fg = c.green })
 	hl(0, "Number", { fg = c.orange })
-	hl(0, "Boolean", { fg = c.orange })
-	hl(0, "Identifier", { fg = c.blue })
+	hl(0, "Boolean", { fg = c.orange, bold = true })
+	hl(0, "Float", { fg = c.orange })
+	hl(0, "Identifier", { fg = c.fg_emphasis })
 	hl(0, "Function", { fg = c.blue, bold = true })
 	hl(0, "Statement", { fg = c.magenta })
 	hl(0, "Conditional", { fg = c.magenta })
 	hl(0, "Repeat", { fg = c.magenta })
-	hl(0, "Operator", { fg = c.fg_emphasis })
+	hl(0, "Label", { fg = c.cyan })
+	hl(0, "Operator", { fg = c.cyan })
 	hl(0, "Keyword", { fg = c.violet })
+	hl(0, "Exception", { fg = c.red })
 	hl(0, "PreProc", { fg = c.orange })
+	hl(0, "Include", { fg = c.violet })
+	hl(0, "Define", { fg = c.violet })
+	hl(0, "Macro", { fg = c.orange })
 	hl(0, "Type", { fg = c.yellow })
+	hl(0, "StorageClass", { fg = c.violet })
+	hl(0, "Structure", { fg = c.yellow })
+	hl(0, "Typedef", { fg = c.yellow })
 	hl(0, "Special", { fg = c.cyan })
+	hl(0, "Delimiter", { fg = c.fg_subtle })
+	hl(0, "Underlined", { fg = c.blue, underline = true })
 	hl(0, "Error", { fg = c.red, bold = true })
 	hl(0, "Todo", { fg = c.on_accent, bg = c.yellow, bold = true })
 
+	-- Diagnostics & LSP
 	hl(0, "DiagnosticError", { fg = c.red })
 	hl(0, "DiagnosticWarn", { fg = c.yellow })
 	hl(0, "DiagnosticInfo", { fg = c.blue })
 	hl(0, "DiagnosticHint", { fg = c.cyan })
+	hl(0, "DiagnosticUnderlineError", { sp = c.red, undercurl = true })
+	hl(0, "DiagnosticUnderlineWarn", { sp = c.yellow, undercurl = true })
+	hl(0, "DiagnosticUnderlineInfo", { sp = c.blue, undercurl = true })
+	hl(0, "DiagnosticUnderlineHint", { sp = c.cyan, undercurl = true })
+	hl(0, "LspReferenceText", { bg = c.bg_highlight })
+	hl(0, "LspReferenceRead", { bg = c.bg_highlight })
+	hl(0, "LspReferenceWrite", { bg = c.bg_highlight, bold = true })
 
+	-- Treesitter groups
 	hl(0, "@comment", { link = "Comment" })
 	hl(0, "@string", { link = "String" })
+	hl(0, "@string.escape", { fg = c.cyan })
+	hl(0, "@string.regex", { fg = c.orange })
 	hl(0, "@number", { link = "Number" })
+	hl(0, "@boolean", { link = "Boolean" })
+	hl(0, "@float", { link = "Float" })
 	hl(0, "@function", { link = "Function" })
+	hl(0, "@function.builtin", { fg = c.cyan, bold = true })
+	hl(0, "@function.method", { fg = c.blue })
+	hl(0, "@constructor", { fg = c.yellow })
 	hl(0, "@keyword", { link = "Keyword" })
+	hl(0, "@keyword.return", { fg = c.magenta, bold = true })
+	hl(0, "@keyword.operator", { fg = c.magenta })
+	hl(0, "@conditional", { link = "Conditional" })
+	hl(0, "@repeat", { link = "Repeat" })
+	hl(0, "@operator", { link = "Operator" })
 	hl(0, "@type", { link = "Type" })
+	hl(0, "@type.builtin", { fg = c.yellow, italic = true })
+	hl(0, "@namespace", { fg = c.cyan })
+	hl(0, "@module", { fg = c.cyan })
+	hl(0, "@constant", { fg = c.orange })
+	hl(0, "@constant.builtin", { fg = c.orange, bold = true })
 	hl(0, "@variable", { fg = c.fg_emphasis })
+	hl(0, "@variable.builtin", { fg = c.red })
+	hl(0, "@variable.parameter", { fg = c.fg_bright })
 	hl(0, "@property", { fg = c.cyan })
+	hl(0, "@field", { fg = c.cyan })
+	hl(0, "@punctuation.delimiter", { fg = c.fg_subtle })
+	hl(0, "@punctuation.bracket", { fg = c.fg_subtle })
+	hl(0, "@tag", { fg = c.blue })
+	hl(0, "@tag.attribute", { fg = c.yellow })
+	hl(0, "@tag.delimiter", { fg = c.fg_muted })
+	hl(0, "@markup.heading", { fg = c.blue, bold = true })
+	hl(0, "@markup.link", { fg = c.cyan, underline = true })
+	hl(0, "@markup.raw", { fg = c.green })
+	hl(0, "@markup.list", { fg = c.yellow })
+
+	-- Telescope, Cmp, Noice, Notify, Bufferline, NvimTree, Snacks, RenderMarkdown
+	hl(0, "TelescopeNormal", { fg = c.fg, bg = bg_alt })
+	hl(0, "TelescopeBorder", { fg = c.border_active, bg = bg_alt })
+	hl(0, "TelescopeTitle", { fg = c.on_accent, bg = c.blue, bold = true })
+	hl(0, "TelescopeSelection", { fg = c.fg_bright, bg = c.bg_highlight, bold = true })
+	hl(0, "TelescopeMatching", { fg = c.yellow, bold = true })
+
+	hl(0, "CmpItemAbbrMatch", { fg = c.blue, bold = true })
+	hl(0, "CmpItemAbbrMatchFuzzy", { fg = c.cyan, bold = true })
+	hl(0, "CmpItemKindFunction", { fg = c.blue })
+	hl(0, "CmpItemKindKeyword", { fg = c.violet })
+	hl(0, "CmpItemKindVariable", { fg = c.fg_emphasis })
+	hl(0, "CmpItemKindSnippet", { fg = c.green })
+
+	hl(0, "NoiceCmdlinePopup", { fg = c.fg, bg = bg_alt })
+	hl(0, "NoiceCmdlinePopupBorder", { fg = c.border_active, bg = bg_alt })
+	hl(0, "NoiceCmdlineIcon", { fg = c.cyan })
+	hl(0, "NotifyBackground", { bg = c.bg })
+
+	hl(0, "NvimTreeNormal", { fg = c.fg, bg = bg })
+	hl(0, "NvimTreeFolderName", { fg = c.blue })
+	hl(0, "NvimTreeOpenedFolderName", { fg = c.cyan, bold = true })
+	hl(0, "NvimTreeRootFolder", { fg = c.magenta, bold = true })
+
+	hl(0, "SnacksDashboardHeader", { fg = c.cyan, bold = true })
+	hl(0, "SnacksDashboardKey", { fg = c.yellow, bold = true })
+	hl(0, "SnacksDashboardIcon", { fg = c.blue })
+	hl(0, "SnacksDashboardDesc", { fg = c.fg_emphasis })
+
+	hl(0, "RenderMarkdownH1Bg", { fg = c.blue, bg = c.bg_alt, bold = true })
+	hl(0, "RenderMarkdownH2Bg", { fg = c.cyan, bg = c.bg_alt, bold = true })
+	hl(0, "RenderMarkdownH3Bg", { fg = c.green, bg = c.bg_alt, bold = true })
+	hl(0, "RenderMarkdownCode", { bg = c.bg_alt })
 end
 
 local function configure_plugin_options(t)
@@ -153,7 +280,15 @@ local function configure_plugin_options(t)
 	elseif t.nvim_plugin == "folke/tokyonight.nvim" then
 		local ok, mod = pcall(require, "tokyonight")
 		if ok then
-			mod.setup({ style = "night", transparent = t.transparent })
+			local style = "night"
+			if t.nvim_colorscheme == "tokyonight-storm" then
+				style = "storm"
+			elseif t.nvim_colorscheme == "tokyonight-day" then
+				style = "day"
+			elseif t.nvim_colorscheme == "tokyonight-moon" then
+				style = "moon"
+			end
+			mod.setup({ style = style, transparent = t.transparent })
 		end
 	elseif t.nvim_plugin == "catppuccin/nvim" then
 		local ok, mod = pcall(require, "catppuccin")
@@ -163,7 +298,35 @@ local function configure_plugin_options(t)
 	elseif t.nvim_plugin == "rose-pine/neovim" then
 		local ok, mod = pcall(require, "rose-pine")
 		if ok then
-			mod.setup({ styles = { transparency = t.transparent } })
+			local variant = "main"
+			if t.nvim_colorscheme == "rose-pine-moon" then
+				variant = "moon"
+			elseif t.nvim_colorscheme == "rose-pine-dawn" then
+				variant = "dawn"
+			end
+			mod.setup({ variant = variant, styles = { transparency = t.transparent } })
+		end
+	elseif t.nvim_plugin == "rebelot/kanagawa.nvim" then
+		local ok, mod = pcall(require, "kanagawa")
+		if ok then
+			mod.setup({ transparent = t.transparent })
+		end
+	elseif t.nvim_plugin == "neanias/everforest-nvim" then
+		local ok, mod = pcall(require, "everforest")
+		if ok then
+			mod.setup({ background = "hard", transparent_background_level = t.transparent and 2 or 0 })
+		end
+	elseif t.nvim_plugin == "Mofiqul/dracula.nvim" then
+		local ok, mod = pcall(require, "dracula")
+		if ok then
+			mod.setup({ transparent_bg = t.transparent })
+		end
+	elseif t.nvim_plugin == "shaunsingh/nord.nvim" then
+		vim.g.nord_disable_background = t.transparent
+	elseif t.nvim_plugin == "navarasu/onedark.nvim" then
+		local ok, mod = pcall(require, "onedark")
+		if ok then
+			mod.setup({ transparent = t.transparent })
 		end
 	end
 end

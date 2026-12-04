@@ -44,4 +44,34 @@ return {
 		priority = 1001,
 		enabled = is_active_plugin("rose-pine/neovim"),
 	},
+	{
+		"rebelot/kanagawa.nvim",
+		lazy = false,
+		priority = 1001,
+		enabled = is_active_plugin("rebelot/kanagawa.nvim"),
+	},
+	{
+		"neanias/everforest-nvim",
+		lazy = false,
+		priority = 1001,
+		enabled = is_active_plugin("neanias/everforest-nvim"),
+	},
+	{
+		"Mofiqul/dracula.nvim",
+		lazy = false,
+		priority = 1001,
+		enabled = is_active_plugin("Mofiqul/dracula.nvim"),
+	},
+	{
+		"shaunsingh/nord.nvim",
+		lazy = false,
+		priority = 1001,
+		enabled = is_active_plugin("shaunsingh/nord.nvim"),
+	},
+	{
+		"navarasu/onedark.nvim",
+		lazy = false,
+		priority = 1001,
+		enabled = is_active_plugin("navarasu/onedark.nvim"),
+	},
 }

@@ -71,3 +71,4 @@
 - [x] Add `render_palette_toml` / `save_palette` and `tui`/`ui`/`studio` subcommands to `themes/apply.py` (with quiet live reload during TUI).
 - [x] Implement zero-dependency 24-bit TrueColor TUI (`themes/tui.py`, `themes/bin/theme-tui`) with selectable palette list, live terminal sync (debounced `j/k` + `Enter` + `u` undo), transparency/opacity controls, New Theme modal (`n`), built-in field/hex editor (`e`, `[`/`]` shade nudges, `a` auto-derive), `$EDITOR` (`O`) handoff, and delete confirmation (`d`).
 - [x] Verify headless render geometry, editor round-trip, and live PTY interaction (`theme tui`).
+- [x] Expand theme catalog to 26 unique palettes (`22` dark, `4` light), enrich Neovim `zahaan.theme` (`zahaan-palette` + 10 curated plugins), add `PgUp`/`PgDn` + position counter in `tui.py`, and verify all 26 themes across all 9 components.

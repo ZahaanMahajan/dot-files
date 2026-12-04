@@ -1,0 +1,43 @@
+[meta]
+name = "gruvbox-light"
+display_name = "Gruvbox Light"
+variant = "light"
+
+[colors]
+bg = "#fbf1c7"
+bg_alt = "#ebdbb2"
+bg_highlight = "#d5c4a1"
+bg_crust = "#f2e5bc"
+
+fg = "#3c3836"
+fg_emphasis = "#282828"
+fg_bright = "#282828"
+fg_muted = "#928374"
+fg_subtle = "#665c54"
+on_accent = "#fbf1c7"
+
+cursor = "#3c3836"
+cursor_text = "#fbf1c7"
+selection_bg = "#d5c4a1"
+selection_fg = "#282828"
+border = "#bdae93"
+border_active = "#076678"
+
+red = "#9d0006"
+orange = "#af3a03"
+yellow = "#b57614"
+green = "#79740e"
+cyan = "#427b58"
+blue = "#076678"
+violet = "#8f3f71"
+magenta = "#8f3f71"
+
+[ansi]
+normal = ["#fbf1c7", "#cc241d", "#98971a", "#d79921", "#458588", "#b16286", "#689d6a", "#7c6f64"]
+bright = ["#928374", "#9d0006", "#79740e", "#b57614", "#076678", "#8f3f71", "#427b58", "#3c3836"]
+
+[tools]
+nvim_plugin = "ellisonleao/gruvbox.nvim"
+nvim_colorscheme = "gruvbox"
+superfile_syntax = "gruvbox"
+sofka_skin = "gruvbox-light"

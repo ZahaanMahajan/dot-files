@@ -1,0 +1,43 @@
+[meta]
+name = "0x96f"
+display_name = "0x96f"
+variant = "dark"
+
+[colors]
+bg = "#262427"
+bg_alt = "#333034"
+bg_highlight = "#423e44"
+bg_crust = "#1b191c"
+
+fg = "#fcfcfa"
+fg_emphasis = "#fcfcfa"
+fg_bright = "#ffffff"
+fg_muted = "#857d88"
+fg_subtle = "#b8b2ba"
+on_accent = "#262427"
+
+cursor = "#ffd27e"
+cursor_text = "#262427"
+selection_bg = "#49454b"
+selection_fg = "#fcfcfa"
+border = "#544f56"
+border_active = "#ff7272"
+
+red = "#ff7272"
+orange = "#ff8787"
+yellow = "#ffd27e"
+green = "#b3e675"
+cyan = "#49cae4"
+blue = "#64aaff"
+violet = "#bc88ff"
+magenta = "#ff7272"
+
+[ansi]
+normal = ["#262427", "#ff7272", "#b3e675", "#ffd27e", "#49cae4", "#bc88ff", "#aee8f4", "#fcfcfa"]
+bright = ["#544f56", "#ff8787", "#c6eb99", "#ffdf9e", "#64aaff", "#cfaeff", "#c7f1f8", "#ffffff"]
+
+[tools]
+nvim_plugin = ""
+nvim_colorscheme = "custom"
+superfile_syntax = "monokai"
+sofka_skin = "gruvbox-dark"

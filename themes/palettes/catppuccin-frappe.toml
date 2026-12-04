@@ -1,0 +1,43 @@
+[meta]
+name = "catppuccin-frappe"
+display_name = "Catppuccin Frappe"
+variant = "dark"
+
+[colors]
+bg = "#303446"
+bg_alt = "#414559"
+bg_highlight = "#51576d"
+bg_crust = "#232634"
+
+fg = "#c6d0f5"
+fg_emphasis = "#b5bfe2"
+fg_bright = "#c6d0f5"
+fg_muted = "#737994"
+fg_subtle = "#a5adce"
+on_accent = "#232634"
+
+cursor = "#f2d5cf"
+cursor_text = "#303446"
+selection_bg = "#51576d"
+selection_fg = "#c6d0f5"
+border = "#626880"
+border_active = "#8caaee"
+
+red = "#e78284"
+orange = "#ef9f76"
+yellow = "#e5c890"
+green = "#a6d189"
+cyan = "#81c8be"
+blue = "#8caaee"
+violet = "#ca9ee6"
+magenta = "#f4b8e4"
+
+[ansi]
+normal = ["#51576d", "#e78284", "#a6d189", "#e5c890", "#8caaee", "#f4b8e4", "#81c8be", "#b5bfe2"]
+bright = ["#626880", "#e78284", "#a6d189", "#e5c890", "#8caaee", "#f4b8e4", "#81c8be", "#a5adce"]
+
+[tools]
+nvim_plugin = "catppuccin/nvim"
+nvim_colorscheme = "catppuccin-frappe"
+superfile_syntax = "catppuccin-frappe"
+sofka_skin = "catppuccin-frappe"

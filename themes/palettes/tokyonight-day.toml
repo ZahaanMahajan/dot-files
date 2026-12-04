@@ -1,0 +1,43 @@
+[meta]
+name = "tokyonight-day"
+display_name = "Tokyo Night Day"
+variant = "light"
+
+[colors]
+bg = "#e1e2e7"
+bg_alt = "#d5d6db"
+bg_highlight = "#c4c8da"
+bg_crust = "#d0d5e3"
+
+fg = "#3760bf"
+fg_emphasis = "#1f2335"
+fg_bright = "#16161e"
+fg_muted = "#848cb5"
+fg_subtle = "#6172b0"
+on_accent = "#e1e2e7"
+
+cursor = "#3760bf"
+cursor_text = "#e1e2e7"
+selection_bg = "#b7c1e3"
+selection_fg = "#1f2335"
+border = "#a8aecb"
+border_active = "#2e7de9"
+
+red = "#f52a65"
+orange = "#b15c00"
+yellow = "#8c6c3e"
+green = "#587539"
+cyan = "#007197"
+blue = "#2e7de9"
+violet = "#9854f1"
+magenta = "#d20065"
+
+[ansi]
+normal = ["#e9e9ed", "#f52a65", "#587539", "#8c6c3e", "#2e7de9", "#9854f1", "#007197", "#6172b0"]
+bright = ["#a1a6c5", "#f52a65", "#587539", "#8c6c3e", "#2e7de9", "#9854f1", "#007197", "#3760bf"]
+
+[tools]
+nvim_plugin = "folke/tokyonight.nvim"
+nvim_colorscheme = "tokyonight-day"
+superfile_syntax = "catppuccin-latte"
+sofka_skin = "catppuccin-latte"

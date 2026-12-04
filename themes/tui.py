@@ -820,10 +820,13 @@ def render_frame(app: AppState, cols: int, rows: int) -> str:
         left_hint = [Span(" Tab Section ", fg=c["fg_muted"], bg=bg)]
         left_border = active_border
     else:
-        cnt = len(app.filtered_names())
-        left_title = [Span(f"─ Palettes ({cnt}) ", fg=c["cyan"], bg=bg, bold=True)]
+        items = app.filtered_names()
+        cnt = len(items)
+        pos = (app.cursor + 1) if cnt else 0
+        left_title = [Span(f"─ Palettes ({pos}/{cnt}) ", fg=c["cyan"], bg=bg, bold=True)]
         left_content = _build_browse_left(app, left_inner_w, inner_h, c)
-        left_hint = [Span(" / Filter ", fg=c["fg_muted"], bg=bg)]
+        scroll_tag = " ▲▼ " if cnt > inner_h else ""
+        left_hint = [Span(f"{scroll_tag}/ Filter ", fg=c["fg_muted"], bg=bg)]
         left_border = active_border
 
     right_title = [
@@ -1215,6 +1218,12 @@ def _handle_editor_key(app: AppState, key: str, fd: int, old_termios: list) -> N
     if key in ("UP", "k") and fields:
         ed.cursor = (ed.cursor - 1) % len(fields)
         return
+    if key == "PGDN" and fields:
+        ed.cursor = min(len(fields) - 1, ed.cursor + 8)
+        return
+    if key == "PGUP" and fields:
+        ed.cursor = max(0, ed.cursor - 8)
+        return
     if key in ("HOME", "g"):
         ed.cursor = 0
         return
@@ -1323,6 +1332,16 @@ def _handle_browse_key(app: AppState, key: str, fd: int, old_termios: list) -> b
         return True
     if key in ("UP", "k") and items:
         app.cursor = (app.cursor - 1) % len(items)
+        if app.live_sync:
+            app.pending_apply_at = time.monotonic() + 0.12
+        return True
+    if key == "PGDN" and items:
+        app.cursor = min(len(items) - 1, app.cursor + 8)
+        if app.live_sync:
+            app.pending_apply_at = time.monotonic() + 0.12
+        return True
+    if key == "PGUP" and items:
+        app.cursor = max(0, app.cursor - 8)
         if app.live_sync:
             app.pending_apply_at = time.monotonic() + 0.12
         return True

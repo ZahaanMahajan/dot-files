@@ -1,0 +1,43 @@
+[meta]
+name = "dracula"
+display_name = "Dracula"
+variant = "dark"
+
+[colors]
+bg = "#282a36"
+bg_alt = "#343746"
+bg_highlight = "#44475a"
+bg_crust = "#21222c"
+
+fg = "#f8f8f2"
+fg_emphasis = "#f8f8f2"
+fg_bright = "#ffffff"
+fg_muted = "#6272a4"
+fg_subtle = "#9ea8c7"
+on_accent = "#21222c"
+
+cursor = "#f8f8f2"
+cursor_text = "#282a36"
+selection_bg = "#44475a"
+selection_fg = "#f8f8f2"
+border = "#44475a"
+border_active = "#bd93f9"
+
+red = "#ff5555"
+orange = "#ffb86c"
+yellow = "#f1fa8c"
+green = "#50fa7b"
+cyan = "#8be9fd"
+blue = "#6272a4"
+violet = "#bd93f9"
+magenta = "#ff79c6"
+
+[ansi]
+normal = ["#21222c", "#ff5555", "#50fa7b", "#f1fa8c", "#bd93f9", "#ff79c6", "#8be9fd", "#f8f8f2"]
+bright = ["#6272a4", "#ff6e6e", "#69ff94", "#ffffa5", "#d6acff", "#ff92df", "#a4ffff", "#ffffff"]
+
+[tools]
+nvim_plugin = "Mofiqul/dracula.nvim"
+nvim_colorscheme = "dracula"
+superfile_syntax = "dracula"
+sofka_skin = "dracula"

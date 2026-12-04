@@ -1,0 +1,43 @@
+[meta]
+name = "oxocarbon"
+display_name = "Oxocarbon"
+variant = "dark"
+
+[colors]
+bg = "#161616"
+bg_alt = "#262626"
+bg_highlight = "#393939"
+bg_crust = "#0e0e0e"
+
+fg = "#f2f4f8"
+fg_emphasis = "#ffffff"
+fg_bright = "#ffffff"
+fg_muted = "#6f6f6f"
+fg_subtle = "#a8a8a8"
+on_accent = "#161616"
+
+cursor = "#ff7eb6"
+cursor_text = "#161616"
+selection_bg = "#393939"
+selection_fg = "#ffffff"
+border = "#393939"
+border_active = "#3ddbd9"
+
+red = "#ee5396"
+orange = "#ff7eb6"
+yellow = "#ffe97b"
+green = "#42be65"
+cyan = "#3ddbd9"
+blue = "#78a9ff"
+violet = "#be95ff"
+magenta = "#ff7eb6"
+
+[ansi]
+normal = ["#262626", "#ee5396", "#42be65", "#ffe97b", "#78a9ff", "#be95ff", "#3ddbd9", "#dde1e6"]
+bright = ["#525252", "#ff7eb6", "#6fdc8c", "#fff1a8", "#a6c8ff", "#d4bbff", "#82cfff", "#ffffff"]
+
+[tools]
+nvim_plugin = ""
+nvim_colorscheme = "custom"
+superfile_syntax = "catppuccin-mocha"
+sofka_skin = "tokyo-night"

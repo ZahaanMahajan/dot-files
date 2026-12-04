@@ -1,0 +1,43 @@
+[meta]
+name = "monokai-pro"
+display_name = "Monokai Pro"
+variant = "dark"
+
+[colors]
+bg = "#2d2a2e"
+bg_alt = "#383539"
+bg_highlight = "#49464b"
+bg_crust = "#221f22"
+
+fg = "#fcfcfa"
+fg_emphasis = "#fcfcfa"
+fg_bright = "#ffffff"
+fg_muted = "#727072"
+fg_subtle = "#939293"
+on_accent = "#221f22"
+
+cursor = "#ffd866"
+cursor_text = "#2d2a2e"
+selection_bg = "#5b595c"
+selection_fg = "#fcfcfa"
+border = "#5b595c"
+border_active = "#ffd866"
+
+red = "#ff6188"
+orange = "#fc9867"
+yellow = "#ffd866"
+green = "#a9dc76"
+cyan = "#78dce8"
+blue = "#78dce8"
+violet = "#ab9df2"
+magenta = "#ff6188"
+
+[ansi]
+normal = ["#403e41", "#ff6188", "#a9dc76", "#ffd866", "#fc9867", "#ab9df2", "#78dce8", "#fcfcfa"]
+bright = ["#727072", "#ff6188", "#a9dc76", "#ffd866", "#fc9867", "#ab9df2", "#78dce8", "#ffffff"]
+
+[tools]
+nvim_plugin = ""
+nvim_colorscheme = "custom"
+superfile_syntax = "monokai"
+sofka_skin = "gruvbox-dark"

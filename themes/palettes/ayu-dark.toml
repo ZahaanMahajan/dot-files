@@ -1,0 +1,43 @@
+[meta]
+name = "ayu-dark"
+display_name = "Ayu Dark"
+variant = "dark"
+
+[colors]
+bg = "#0b0e14"
+bg_alt = "#131721"
+bg_highlight = "#1c2330"
+bg_crust = "#07090d"
+
+fg = "#bfbdb6"
+fg_emphasis = "#d9d7ce"
+fg_bright = "#f3f4f5"
+fg_muted = "#565b66"
+fg_subtle = "#828791"
+on_accent = "#0b0e14"
+
+cursor = "#e6b450"
+cursor_text = "#0b0e14"
+selection_bg = "#273747"
+selection_fg = "#f3f4f5"
+border = "#2d3444"
+border_active = "#ffb454"
+
+red = "#f07178"
+orange = "#ff8f40"
+yellow = "#ffb454"
+green = "#aad94c"
+cyan = "#95e6cb"
+blue = "#59c2ff"
+violet = "#d2a6ff"
+magenta = "#f29668"
+
+[ansi]
+normal = ["#0b0e14", "#ea6c73", "#7fd962", "#f9af4f", "#53bdfa", "#cda1fa", "#90e1c6", "#c7c7c7"]
+bright = ["#686868", "#f07178", "#aad94c", "#ffb454", "#59c2ff", "#d2a6ff", "#95e6cb", "#ffffff"]
+
+[tools]
+nvim_plugin = ""
+nvim_colorscheme = "custom"
+superfile_syntax = "ayu-dark"
+sofka_skin = "solarized-dark"

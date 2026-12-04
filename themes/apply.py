@@ -644,7 +644,7 @@ def update_htop_config(config_path: Path, palette: Palette, dry_run: bool) -> No
     # and renders colors via the terminal's 16 ANSI colors.
     scheme = 3 if palette.variant == "light" else 0
     text = config_path.read_text(encoding="utf-8")
-    text, count = re.subn(r"(?m)^color_scheme=\d+\s*$", f"color_scheme={scheme}", text)
+    text, count = re.subn(r"(?m)^color_scheme=\d+[ \t]*$", f"color_scheme={scheme}", text)
     if count == 0:
         text = text.rstrip() + f"\ncolor_scheme={scheme}\n"
     _write_text(config_path, text, dry_run=dry_run)

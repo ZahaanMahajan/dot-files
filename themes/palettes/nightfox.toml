@@ -1,0 +1,43 @@
+[meta]
+name = "nightfox"
+display_name = "Nightfox"
+variant = "dark"
+
+[colors]
+bg = "#192330"
+bg_alt = "#212e3f"
+bg_highlight = "#2b3b51"
+bg_crust = "#131a24"
+
+fg = "#cdcecf"
+fg_emphasis = "#dfdfe0"
+fg_bright = "#f2f2f2"
+fg_muted = "#575860"
+fg_subtle = "#aeafb0"
+on_accent = "#131a24"
+
+cursor = "#719cd6"
+cursor_text = "#192330"
+selection_bg = "#2b3b51"
+selection_fg = "#cdcecf"
+border = "#39506d"
+border_active = "#719cd6"
+
+red = "#c94f6d"
+orange = "#f4a261"
+yellow = "#dbc074"
+green = "#81b29a"
+cyan = "#63cdcf"
+blue = "#719cd6"
+violet = "#9d79d6"
+magenta = "#d67ad2"
+
+[ansi]
+normal = ["#393b44", "#c94f6d", "#81b29a", "#dbc074", "#719cd6", "#9d79d6", "#63cdcf", "#dfdfe0"]
+bright = ["#575860", "#d16983", "#8ebaa4", "#e0c989", "#86abdc", "#baa1e2", "#7ad5d6", "#e4e4e5"]
+
+[tools]
+nvim_plugin = ""
+nvim_colorscheme = "custom"
+superfile_syntax = "nord"
+sofka_skin = "tokyo-night"
