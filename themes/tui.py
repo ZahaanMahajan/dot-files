@@ -585,14 +585,19 @@ def _build_preview_lines(p: Palette, state: ThemeState, width: int, height: int,
         tmux_left = [
             Span(" main ", fg=c["on_accent"], bg=c["cyan"], bold=True),
             Span("", fg=c["cyan"], bg=c["bg_alt"]),
-            Span(" zahaan ", fg=c["fg_emphasis"], bg=c["bg_alt"]),
-            Span("", fg=c["bg_alt"], bg=bg),
-            Span("", fg=bg, bg=c["bg_alt"]),
+        ]
+        if box_w - 2 >= 47:
+            tmux_left.extend([
+                Span(" zahaan ", fg=c["fg_emphasis"], bg=c["bg_alt"]),
+                Span("", fg=c["bg_alt"], bg=bg),
+                Span("", fg=bg, bg=c["bg_alt"]),
+            ])
+        tmux_left.extend([
             Span(" 0 ", fg=c["yellow"], bg=c["bg_alt"], bold=True),
             Span("", fg=c["bg_alt"], bg=c["yellow"]),
             Span(" .config ", fg=c["on_accent"], bg=c["yellow"], bold=True),
             Span("", fg=c["yellow"], bg=bg),
-        ]
+        ])
         tmux_right = [
             Span("", fg=c["bg_alt"], bg=bg),
             Span(" 21:05 ", fg=c["fg_emphasis"], bg=c["bg_alt"]),
@@ -665,10 +670,11 @@ def _build_browse_left(app: AppState, width: int, height: int, c: dict[str, str]
             row_fg = c["fg_bright"] if selected else (c["fg_emphasis"] if active else c["fg"])
             pointer = Span(" ❯ ", fg=c["cyan"], bg=row_bg, bold=True) if selected else Span("   ", bg=row_bg)
             dot = Span("● ", fg=c["green"], bg=row_bg, bold=True) if active else Span("  ", bg=row_bg)
-            tag = f"[{p.variant}]"
+            tag = f"[{p.variant}]".ljust(7)
             swatch_w = 5  # 4 color blocks + 1 space
-            name_w = max(6, width - 5 - len(tag) - swatch_w - 2)
-            disp = name[:name_w].ljust(name_w)
+            name_w = max(6, width - 5 - 7 - swatch_w - 2)
+            disp_raw = (name[: name_w - 1] + "…") if len(name) > name_w else name
+            disp = disp_raw.ljust(name_w + 1)
             lines.append(
                 [
                     pointer,
@@ -804,8 +810,9 @@ def render_frame(app: AppState, cols: int, rows: int) -> str:
 
     # Split body into left pane + right preview pane
     body_h = rows - 3  # 1 header + 2 footer
-    left_w = max(32, min(46, cols // 2)) if app.mode == "editor" else max(30, min(38, int(cols * 0.36)))
-    right_w = max(24, cols - left_w)
+    left_w = max(32, min(46, cols // 2)) if app.mode == "editor" else max(32, min(46, int(cols * 0.41)))
+    left_w = min(left_w, cols - 24)
+    right_w = cols - left_w
 
     left_inner_w = left_w - 2
     right_inner_w = right_w - 2
