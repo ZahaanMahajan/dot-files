@@ -1,14 +1,14 @@
 # ============================================================
-#  10-apt.sh  —  Debian / Ubuntu Package Management
+#  10-dnf.sh  —  Debian / Ubuntu Package Management
 # ============================================================
 
-alias apt='sudo apt'
-alias update='sudo apt update && sudo apt upgrade -y'
-alias install='sudo apt install -y'
-alias remove='sudo apt remove -y'
-alias purge='sudo apt purge -y'
-alias autoremove='sudo apt autoremove -y'
-alias search='apt search'
+alias dnf='sudo dnf'
+alias update='sudo dnf update && sudo dnf upgrade -y'
+alias install='sudo dnf install -y'
+alias remove='sudo dnf remove -y'
+alias purge='sudo dnf purge -y'
+alias autoremove='sudo dnf autoremove -y'
+alias search='dnf search'
 
 # ------------------------------------------------------------
 # sysupdate — full system clean-up in one command
@@ -16,12 +16,12 @@ alias search='apt search'
 # ------------------------------------------------------------
 sysupdate() {
     echo "➜  Updating package lists..."
-    sudo apt update || return 1
+    sudo dnf update || return 1
     echo "➜  Upgrading packages..."
-    sudo apt upgrade -y
+    sudo dnf upgrade -y
     echo "➜  Removing unused packages..."
-    sudo apt autoremove -y
-    echo "➜  Cleaning apt cache..."
-    sudo apt autoclean -y
+    sudo dnf autoremove -y
+    echo "➜  Cleaning dnf cache..."
+    sudo dnf autoclean -y
     echo "✔  System fully updated."
 }

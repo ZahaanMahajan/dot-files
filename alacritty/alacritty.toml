@@ -4,10 +4,10 @@ TERM = "xterm-256color"
 
 [window]
 opacity = 1
-decorations = "Full"
+decorations = "None"
+# startup_mode = "Fullscreen"
 dynamic_padding = true
-startup_mode = "Fullscreen"
-#dimensions = { columns = 120, lines = 40 }
+dimensions = { columns = 120, lines = 40 }
 
 [window.padding]
 x = 10
@@ -20,19 +20,19 @@ history = 100000
 size = 15.0
 
 [font.normal]
-family = "JetBrainsMono Nerd Font"
+family = "PlemolJP Console NF"
 style = "Regular"
 
 [font.bold]
-family = "JetBrainsMono Nerd Font"
+family = "PlemolJP Console NF"
 style = "Bold"
 
 [font.italic]
-family = "JetBrainsMono Nerd Font"
+family = "PlemolJP Console NF"
 style = "Italic"
 
 [font.bold_italic]
-family = "JetBrainsMono Nerd Font"
+family = "PlemolJP Console NF"
 style = "Bold Italic"
 
 [cursor]

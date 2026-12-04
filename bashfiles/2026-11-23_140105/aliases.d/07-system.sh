@@ -2,7 +2,7 @@
 #  07-system.sh  —  System & Process
 # ============================================================
 
-alias top='top -o %CPU'                  # sort by CPU by default
+alias top='htop'                  # sort by CPU by default
 alias ps='ps aux'
 alias kill9='kill -9'
 alias ports='ss -tulnp'                  # show open ports

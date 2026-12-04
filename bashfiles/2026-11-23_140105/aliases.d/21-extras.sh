@@ -2,10 +2,10 @@ alias daemonreload='sudo systemctl daemon-reload'
 alias restartkmonad='sudo systemctl restart kmonad'
 
 alias v='vim'
-alias k='kubectl'
-alias t='talosctl'
+alias kl='kubectl'
+alias tl='talosctl'
 
-alias s='sofka'
+alias sk='sofka'
 
 # ------------------------------------------------------------
 # Toggle terminal + nvim transparency

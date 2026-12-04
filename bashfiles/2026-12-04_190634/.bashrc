@@ -2,6 +2,10 @@
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
 
+bind 'set menu-complete-display-prefix on'
+bind 'TAB:menu-complete'
+bind '"\e[Z":menu-complete-backward'
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
@@ -76,13 +80,6 @@ esac
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-    alias ls='ls --color=auto'
-    #alias dir='dir --color=auto'
-    #alias vdir='vdir --color=auto'
-
-    alias grep='grep --color=auto'
-    alias fgrep='fgrep --color=auto'
-    alias egrep='egrep --color=auto'
 fi
 
 # colored GCC warnings and errors
@@ -151,13 +148,14 @@ OBSIDIAN="$HOME/Notes/Dev-ops/"
 # Talos OS Variables
 
 # Talos Homelab
-export TALOSCONFIG="$HOME/homelab/talos/talosconfig"
-export TALOS_ENDPOINTS="192.168.29.20"
-export TALOS_NODES="192.168.29.20"
+# export TALOSCONFIG="$HOME/homelab/talos/talosconfig"
+# export TALOS_ENDPOINTS="192.168.29.20"
+# export TALOS_NODES="192.168.29.20"
 
 # KubeConfig
 export KUBECONFIG="$HOME/.kube/config"
 
+# Flutter
 export PATH="$HOME/development/flutter/bin:$PATH"
 
 # SOPS Config Key File
@@ -176,3 +174,8 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # JAVA
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk
 export PATH="$JAVA_HOME/bin:$PATH"
+
+# CUDA
+export PATH=/usr/local/cuda/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+

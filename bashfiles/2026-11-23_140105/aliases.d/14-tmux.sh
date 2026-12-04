@@ -14,7 +14,7 @@ alias tk='tmux kill-session'              # kill current session
 alias tkt='tmux kill-session -t'          # usage: tkt mysession
 alias tka='tmux kill-server'              # kill ALL sessions
 alias ts='tmux switch -t'                 # usage: ts mysession
-alias tr='tmux rename-session -t'         # usage: tr old new
+alias trn='tmux rename-session -t'         # usage: trn old new
 alias td='tmux detach'                    # detach from session
 
 # Windows
