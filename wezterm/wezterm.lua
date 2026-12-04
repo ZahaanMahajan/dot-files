@@ -12,8 +12,8 @@ local ok, theme = pcall(dofile, theme_path)
 
 -- ── Font ───────────────────────────────────────────
 config.font = wezterm.font_with_fallback({
+	{ family = "PlemolJP Console NF", weight = "Regular" },
 	{ family = "JetBrainsMono Nerd Font", weight = "Regular" },
-	{ family = "JetBrains Mono", weight = "Regular" },
 	"Noto Color Emoji",
 })
 config.font_size = 16.0
