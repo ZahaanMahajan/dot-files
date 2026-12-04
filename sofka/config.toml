@@ -10,30 +10,29 @@ logo = false
 dep = "deployments"
 
 [skin]
-name = "solarized-dark"
-background = false
+name = "rose-pine"
+background = true
 
 [skin.colors]
-base      = "#002B36"
-mantle    = "#073642"
-crust     = "#001E26"
+base      = "#191724"
+mantle    = "#1f1d2e"
+crust     = "#12101a"
 
-text      = "#839496"
-dim       = "#586E75"
-overlay0  = "#657B83"
-overlay1  = "#839496"
+text      = "#e0def4"
+dim       = "#6e6a86"
+overlay0  = "#908caa"
+overlay1  = "#e0def4"
 
-red       = "#DC322F"
-maroon    = "#CB4B16"
-peach     = "#CB4B16"
-yellow    = "#B58900"
-green     = "#859900"
-teal      = "#2AA198"
-sapphire  = "#2AA198"
-blue      = "#268BD2"
-lavender  = "#268BD2"
-mauve     = "#6C71C4"
-pink      = "#D33682"
-rosewater = "#EEE8D5"
-
-flamingo  = "#EEE8D5"
+red       = "#eb6f92"
+maroon    = "#ea9a97"
+peach     = "#ea9a97"
+yellow    = "#f6c177"
+green     = "#31748f"
+teal      = "#9ccfd8"
+sapphire  = "#9ccfd8"
+blue      = "#9ccfd8"
+lavender  = "#9ccfd8"
+mauve     = "#c4a7e7"
+pink      = "#ebbcba"
+rosewater = "#e0def4"
+flamingo  = "#e0def4"

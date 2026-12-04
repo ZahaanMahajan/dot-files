@@ -10,9 +10,10 @@ return {
 		vim.g.loaded_netrw = 1
 		vim.g.loaded_netrwPlugin = 1
 
-		-- change color for arrows in tree to light blue
-		vim.cmd([[ highlight NvimTreeFolderArrowClosed guifg=#3FC5FF ]])
-		vim.cmd([[ highlight NvimTreeFolderArrowOpen guifg=#3FC5FF ]])
+		-- change color for arrows in tree to active theme accent
+		local c = require("zahaan.theme").get().colors
+		vim.api.nvim_set_hl(0, "NvimTreeFolderArrowClosed", { fg = c.cyan })
+		vim.api.nvim_set_hl(0, "NvimTreeFolderArrowOpen", { fg = c.cyan })
 
 		local function natural_cmp(left, right)
 			-- Prioritize directories over files.

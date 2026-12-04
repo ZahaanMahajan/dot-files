@@ -9,7 +9,7 @@ k9s:
   noExitOnCtrlC: false
   portForwardAddress: localhost
   ui:
-    skin: solarized-osaka
+    skin: current
     enableMouse: false
     headless: false
     logoless: true

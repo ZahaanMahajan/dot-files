@@ -3,20 +3,7 @@
 return {
 	"nvim-lualine/lualine.nvim",
 	config = function()
-		local colors = {
-			default_background = "073642",
-			default_text = "#EBDBB2",
-			modified_background = "#AA4542",
-			saved_background = "#84A598",
-		}
-		local theme = {
-			normal = {
-				a = { bg = colors.saved_background, fg = colors.default_text },
-				b = { bg = colors.default_background, fg = colors.default_text },
-				c = { fg = colors.default_text, bg = colors.default_background },
-				z = { fg = colors.default_text, bg = colors.default_background },
-			},
-		}
+		local theme_mod = require("zahaan.theme")
 
 		local function modified_text()
 			if vim.bo.modified then
@@ -27,7 +14,7 @@ return {
 
 		require("lualine").setup({
 			options = {
-				theme = theme,
+				theme = theme_mod.lualine_theme(),
 			},
 			sections = {
 				lualine_a = {
@@ -39,8 +26,9 @@ return {
 							right = 1,
 						},
 						color = function()
+							local c = theme_mod.get().colors
 							if vim.bo.modified then
-								return { bg = colors.modified_background, fg = colors.default_text }
+								return { bg = c.red, fg = c.on_accent, gui = "bold" }
 							end
 						end,
 					},

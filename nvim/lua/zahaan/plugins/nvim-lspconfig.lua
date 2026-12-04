@@ -46,10 +46,9 @@ return {
 			},
 		})
 
-		-- Float window transparency
+		-- Float window theme alignment
 		local set_hl_for_floating_window = function()
-			vim.api.nvim_set_hl(0, "NormalFloat", { link = "Normal" })
-			vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
+			require("zahaan.theme").apply_float_highlights()
 		end
 		set_hl_for_floating_window()
 		vim.api.nvim_create_autocmd("ColorScheme", {

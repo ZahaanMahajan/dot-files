@@ -1,6 +1,6 @@
 # dotfiles
 
-A collection of terminal and editor configs centered around a **Gruvbox** theme and **Vim-style** keyboard workflow.
+A multi-themed collection of terminal and editor configs driven from a single source of truth under [`themes/`](themes/README.md), paired with a **Vim-style** keyboard workflow.
 
 ![vim-1](assets/vim-1.png)
 ![vim-2](assets/vim-2.png)
@@ -12,12 +12,17 @@ A collection of terminal and editor configs centered around a **Gruvbox** theme 
 
 | Tool | Description | Config |
 |------|-------------|--------|
+| [Themes](themes/README.md) | Single-source-of-truth theme registry, generator, and switcher CLI | `themes/` |
+| [Alacritty](alacritty/alacritty.toml) | GPU-accelerated terminal emulator importing generated theme colors | `alacritty/` |
 | [WezTerm](wezterm/README.md) | GPU-accelerated terminal emulator | `wezterm/wezterm.lua` |
 | [Neovim](nvim/README.md) | Modal text editor with LSP, completion, and fuzzy finding | `nvim/` |
-| [tmux](tmux/README.md) | Terminal multiplexer with Gruvbox status line | `tmux/tmux.conf` |
+| [tmux](tmux/README.md) | Terminal multiplexer with theme-synced status line | `tmux/tmux.conf` |
 | [KMonad](kmonad/README.md) | System-level keyboard remapper — Vim navigation on any keyboard | `kmonad/kmonad-template.kbd` |
-| [Starship](starship/README.md) | Cross-shell prompt with Gruvbox powerline segments | `starship/starship.toml` |
+| [Starship](starship/README.md) | Cross-shell prompt using `[palettes.current]` | `starship/` |
 | [Superfile](superfile/README.md) | TUI file manager with Vim navigation and image previews | `superfile/` |
+| [K9s](k9s/config.yaml) | Kubernetes TUI using generated `current` skin | `k9s/` |
+| [Sofka](sofka/config.toml) | Rust Kubernetes TUI with synced `[skin.colors]` | `sofka/` |
+| [htop](htop/htoprc) | Process viewer inheriting terminal ANSI colors | `htop/` |
 | [Bash Files](bashfiles/README.md) | Modular alias library — 20 topic files loaded at shell startup | `~/.aliases.d/` |
 
 ---

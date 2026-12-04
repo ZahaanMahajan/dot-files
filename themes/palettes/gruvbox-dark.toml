@@ -1,0 +1,43 @@
+[meta]
+name = "gruvbox-dark"
+display_name = "Gruvbox Dark Hard"
+variant = "dark"
+
+[colors]
+bg = "#1d2021"
+bg_alt = "#3c3836"
+bg_highlight = "#504945"
+bg_crust = "#141617"
+
+fg = "#ebdbb2"
+fg_emphasis = "#fbf1c7"
+fg_bright = "#fbf1c7"
+fg_muted = "#928374"
+fg_subtle = "#a89984"
+on_accent = "#1d2021"
+
+cursor = "#fabd2f"
+cursor_text = "#1d2021"
+selection_bg = "#504945"
+selection_fg = "#fbf1c7"
+border = "#665c54"
+border_active = "#fabd2f"
+
+red = "#fb4934"
+orange = "#fe8019"
+yellow = "#fabd2f"
+green = "#b8bb26"
+cyan = "#8ec07c"
+blue = "#83a598"
+violet = "#d3869b"
+magenta = "#b16286"
+
+[ansi]
+normal = ["#282828", "#cc241d", "#98971a", "#d79921", "#458588", "#b16286", "#689d6a", "#a89984"]
+bright = ["#928374", "#fb4934", "#b8bb26", "#fabd2f", "#83a598", "#d3869b", "#8ec07c", "#ebdbb2"]
+
+[tools]
+nvim_plugin = "ellisonleao/gruvbox.nvim"
+nvim_colorscheme = "gruvbox"
+superfile_syntax = "gruvbox"
+sofka_skin = "gruvbox-dark"

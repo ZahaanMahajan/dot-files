@@ -1,0 +1,43 @@
+[meta]
+name = "catppuccin-mocha"
+display_name = "Catppuccin Mocha"
+variant = "dark"
+
+[colors]
+bg = "#1e1e2e"
+bg_alt = "#313244"
+bg_highlight = "#45475a"
+bg_crust = "#11111b"
+
+fg = "#cdd6f4"
+fg_emphasis = "#bac2de"
+fg_bright = "#cdd6f4"
+fg_muted = "#6c7086"
+fg_subtle = "#a6adc8"
+on_accent = "#1e1e2e"
+
+cursor = "#f5e0dc"
+cursor_text = "#1e1e2e"
+selection_bg = "#45475a"
+selection_fg = "#cdd6f4"
+border = "#585b70"
+border_active = "#89b4fa"
+
+red = "#f38ba8"
+orange = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+cyan = "#94e2d5"
+blue = "#89b4fa"
+violet = "#cba6f7"
+magenta = "#f5c2e7"
+
+[ansi]
+normal = ["#45475a", "#f38ba8", "#a6e3a1", "#f9e2af", "#89b4fa", "#f5c2e7", "#94e2d5", "#bac2de"]
+bright = ["#585b70", "#f38ba8", "#a6e3a1", "#f9e2af", "#89b4fa", "#f5c2e7", "#94e2d5", "#a6adc8"]
+
+[tools]
+nvim_plugin = "catppuccin/nvim"
+nvim_colorscheme = "catppuccin-mocha"
+superfile_syntax = "catppuccin-mocha"
+sofka_skin = "catppuccin-mocha"
