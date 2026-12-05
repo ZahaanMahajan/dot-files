@@ -1,6 +1,6 @@
 # Unified Theme Engine (`~/.config/themes`)
 
-Rust CLI + `ratatui` Theme Studio TUI serving as a single source of truth for **Alacritty**, **WezTerm**, **tmux**, **Neovim**, **Starship**, **Superfile**, **K9s**, **Sofka**, and **htop**.
+Rust CLI + `ratatui` Theme Studio TUI serving as a single source of truth for **Alacritty**, **Kitty**, **WezTerm**, **tmux**, **Neovim**, **Starship**, **Superfile**, **K9s**, **Sofka**, and **htop**.
 
 ## Interactive Theme Studio TUI
 

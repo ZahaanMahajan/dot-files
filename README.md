@@ -12,8 +12,9 @@ A multi-themed collection of terminal and editor configs driven from a single so
 
 | Tool | Description | Config |
 |------|-------------|--------|
-| [Themes](themes/README.md) | Single-source-of-truth theme registry, generator, and switcher CLI | `themes/` |
+| [Themes](themes/README.md) | Single-source-of-truth Rust theme engine & `ratatui` Theme Studio | `themes/` |
 | [Alacritty](alacritty/alacritty.toml) | GPU-accelerated terminal emulator importing generated theme colors | `alacritty/` |
+| [Kitty](kitty/kitty.conf) | GPU-accelerated terminal emulator with powerline tabs & remote live reload | `kitty/` |
 | [WezTerm](wezterm/README.md) | GPU-accelerated terminal emulator | `wezterm/wezterm.lua` |
 | [Neovim](nvim/README.md) | Modal text editor with LSP, completion, and fuzzy finding | `nvim/` |
 | [tmux](tmux/README.md) | Terminal multiplexer with theme-synced status line | `tmux/tmux.conf` |

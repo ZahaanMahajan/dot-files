@@ -21,6 +21,7 @@
 └── palettes/                 # 26 canonical theme TOML palettes (22 dark, 4 light)
         │
         ├──▶ alacritty/theme.toml               (imported via [general] import in alacritty.toml)
+        ├──▶ kitty/theme.conf                   (included in kitty.conf; live via SIGUSR1 + kitten @)
         ├──▶ wezterm/theme.lua                  (loaded via dofile in wezterm.lua; live-reloaded)
         ├──▶ tmux/theme.conf                    (sourced in tmux.conf; live via tmux source-file)
         ├──▶ nvim/lua/zahaan/theme_current.lua  (consumed by zahaan.theme + plugin specs)
@@ -77,3 +78,8 @@
 - [x] Rewrite `apply.py` + `tui.py` as compiled Rust crate (`themes/Cargo.toml`, `src/{main,palette,apply,tui}.rs`) using offline-cached `ratatui-core`/`ratatui-widgets`/`ratatui-crossterm`, `crossterm`, `clap`, `serde`, `toml`, `regex`, `strsim`, `libc`.
 - [x] Replace `tmux` blocking reload during TUI live-sync with non-blocking background thread + `libc::utimensat` for WezTerm, add mouse click/wheel support, ignore `/themes/target/` in `.gitignore`, and update `bin/theme` & `shell.sh`.
 - [x] Benchmark Rust binary vs Python, verify all CLI error paths, all 26 palettes, and live PTY `ratatui` TUI round-trip, then remove `apply.py`, `tui.py`, and `__pycache__`.
+
+### Phase 9 — Kitty Terminal Integration
+- [x] Create `kitty/kitty.conf` (`PlemolJP Console NF`, `15.0`, beam cursor, `120x40`, Wayland `titlebar-only` + `background` titlebar color, powerline bottom tab bar, `dynamic_background_opacity`, `socket-only` remote control, `include theme.conf`).
+- [x] Add `render_kitty` and `SIGUSR1` + `kitten @ set-background-opacity` live reload in `themes/src/apply.rs`.
+- [x] Add `xterm-kitty` to `tmux.conf` `terminal-features`/`terminal-overrides` for 24-bit TrueColor inside tmux, and validate all 26 palettes with Kitty's config parser.
