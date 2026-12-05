@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+THEMES_DIR="$HOME/.config/themes"
+BIN="$THEMES_DIR/target/release/theme"
+
+if [ ! -x "$BIN" ]; then
+    cargo build --release --offline --manifest-path "$THEMES_DIR/Cargo.toml" >/dev/null 2>&1 \
+        || cargo build --release --manifest-path "$THEMES_DIR/Cargo.toml"
+fi
+
+exec "$BIN" "$@"

@@ -4,24 +4,13 @@ return {
 	event = "BufReadPre",
 	priority = 1200,
 	config = function()
-		local gruvbox = {
-			bg0 = "#282828",
-			bg1 = "#3c3836",
-			bg2 = "#504945",
-			fg1 = "#ebdbb2",
-			gray = "#928374",
-			yellow = "#fabd2f",
-			aqua = "#8ec07c",
-			orange = "#fe8019",
-		}
+		local c = require("zahaan.theme").get().colors
 
 		require("incline").setup({
 			highlight = {
 				groups = {
-					-- active window: aqua block with dark text — pops without shouting
-					InclineNormal = { guibg = gruvbox.aqua, guifg = gruvbox.bg0 },
-					-- inactive windows: muted gray on dark bg
-					InclineNormalNC = { guibg = gruvbox.bg1, guifg = gruvbox.gray },
+					InclineNormal = { guibg = c.cyan, guifg = c.on_accent },
+					InclineNormalNC = { guibg = c.bg_alt, guifg = c.fg_muted },
 				},
 			},
 			window = { margin = { vertical = 0, horizontal = 1 } },

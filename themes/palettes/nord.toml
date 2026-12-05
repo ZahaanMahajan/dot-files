@@ -1,0 +1,43 @@
+[meta]
+name = "nord"
+display_name = "Nord"
+variant = "dark"
+
+[colors]
+bg = "#2e3440"
+bg_alt = "#3b4252"
+bg_highlight = "#434c5e"
+bg_crust = "#242933"
+
+fg = "#d8dee9"
+fg_emphasis = "#e5e9f0"
+fg_bright = "#eceff4"
+fg_muted = "#616e88"
+fg_subtle = "#9aa5ba"
+on_accent = "#2e3440"
+
+cursor = "#88c0d0"
+cursor_text = "#2e3440"
+selection_bg = "#4c566a"
+selection_fg = "#eceff4"
+border = "#4c566a"
+border_active = "#88c0d0"
+
+red = "#bf616a"
+orange = "#d08770"
+yellow = "#ebcb8b"
+green = "#a3be8c"
+cyan = "#88c0d0"
+blue = "#81a1c1"
+violet = "#b48ead"
+magenta = "#b48ead"
+
+[ansi]
+normal = ["#3b4252", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#88c0d0", "#e5e9f0"]
+bright = ["#4c566a", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#8fbcbb", "#eceff4"]
+
+[tools]
+nvim_plugin = "shaunsingh/nord.nvim"
+nvim_colorscheme = "nord"
+superfile_syntax = "nord"
+sofka_skin = "nord"

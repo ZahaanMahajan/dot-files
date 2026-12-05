@@ -1,0 +1,43 @@
+[meta]
+name = "catppuccin-macchiato"
+display_name = "Catppuccin Macchiato"
+variant = "dark"
+
+[colors]
+bg = "#24273a"
+bg_alt = "#363a4f"
+bg_highlight = "#494d64"
+bg_crust = "#181926"
+
+fg = "#cad3f5"
+fg_emphasis = "#b8c0e0"
+fg_bright = "#cad3f5"
+fg_muted = "#6e738d"
+fg_subtle = "#a5adcb"
+on_accent = "#181926"
+
+cursor = "#f4dbd6"
+cursor_text = "#24273a"
+selection_bg = "#494d64"
+selection_fg = "#cad3f5"
+border = "#5b6078"
+border_active = "#8aadf4"
+
+red = "#ed8796"
+orange = "#f5a97f"
+yellow = "#eed49f"
+green = "#a6da95"
+cyan = "#8bd5ca"
+blue = "#8aadf4"
+violet = "#c6a0f6"
+magenta = "#f5bde6"
+
+[ansi]
+normal = ["#494d64", "#ed8796", "#a6da95", "#eed49f", "#8aadf4", "#f5bde6", "#8bd5ca", "#b8c0e0"]
+bright = ["#5b6078", "#ed8796", "#a6da95", "#eed49f", "#8aadf4", "#f5bde6", "#8bd5ca", "#a5adcb"]
+
+[tools]
+nvim_plugin = "catppuccin/nvim"
+nvim_colorscheme = "catppuccin-macchiato"
+superfile_syntax = "catppuccin-macchiato"
+sofka_skin = "catppuccin-macchiato"

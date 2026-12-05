@@ -1,0 +1,43 @@
+[meta]
+name = "rose-pine-moon"
+display_name = "Rose Pine Moon"
+variant = "dark"
+
+[colors]
+bg = "#232136"
+bg_alt = "#2a273f"
+bg_highlight = "#393552"
+bg_crust = "#191726"
+
+fg = "#e0def4"
+fg_emphasis = "#e0def4"
+fg_bright = "#ffffff"
+fg_muted = "#6e6a86"
+fg_subtle = "#908caa"
+on_accent = "#232136"
+
+cursor = "#56526e"
+cursor_text = "#e0def4"
+selection_bg = "#44415a"
+selection_fg = "#e0def4"
+border = "#44415a"
+border_active = "#9ccfd8"
+
+red = "#eb6f92"
+orange = "#ea9a97"
+yellow = "#f6c177"
+green = "#3e8fb0"
+cyan = "#9ccfd8"
+blue = "#9ccfd8"
+violet = "#c4a7e7"
+magenta = "#ea9a97"
+
+[ansi]
+normal = ["#393552", "#eb6f92", "#3e8fb0", "#f6c177", "#9ccfd8", "#c4a7e7", "#ea9a97", "#e0def4"]
+bright = ["#6e6a86", "#eb6f92", "#3e8fb0", "#f6c177", "#9ccfd8", "#c4a7e7", "#ea9a97", "#e0def4"]
+
+[tools]
+nvim_plugin = "rose-pine/neovim"
+nvim_colorscheme = "rose-pine-moon"
+superfile_syntax = "rose-pine-moon"
+sofka_skin = "rose-pine"

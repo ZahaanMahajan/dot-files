@@ -1,0 +1,43 @@
+[meta]
+name = "poimandres"
+display_name = "Poimandres"
+variant = "dark"
+
+[colors]
+bg = "#1b1e28"
+bg_alt = "#252936"
+bg_highlight = "#303340"
+bg_crust = "#14161f"
+
+fg = "#a6accd"
+fg_emphasis = "#e4f0fb"
+fg_bright = "#ffffff"
+fg_muted = "#767c9d"
+fg_subtle = "#868cad"
+on_accent = "#1b1e28"
+
+cursor = "#5de4c7"
+cursor_text = "#1b1e28"
+selection_bg = "#383e50"
+selection_fg = "#e4f0fb"
+border = "#3d4458"
+border_active = "#5de4c7"
+
+red = "#d0679d"
+orange = "#e4a67c"
+yellow = "#fffac2"
+green = "#5de4c7"
+cyan = "#89ddff"
+blue = "#add7ff"
+violet = "#fcc5e9"
+magenta = "#d0679d"
+
+[ansi]
+normal = ["#1b1e28", "#d0679d", "#5de4c7", "#fffac2", "#89ddff", "#fcc5e9", "#add7ff", "#ffffff"]
+bright = ["#506477", "#d0679d", "#5de4c7", "#fffac2", "#add7ff", "#fcc5e9", "#89ddff", "#ffffff"]
+
+[tools]
+nvim_plugin = ""
+nvim_colorscheme = "custom"
+superfile_syntax = "catppuccin-mocha"
+sofka_skin = "tokyo-night"

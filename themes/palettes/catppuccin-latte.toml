@@ -1,0 +1,43 @@
+[meta]
+name = "catppuccin-latte"
+display_name = "Catppuccin Latte"
+variant = "light"
+
+[colors]
+bg = "#eff1f5"
+bg_alt = "#e6e9ef"
+bg_highlight = "#ccd0da"
+bg_crust = "#dce0e8"
+
+fg = "#4c4f69"
+fg_emphasis = "#5c5f77"
+fg_bright = "#4c4f69"
+fg_muted = "#9ca0b0"
+fg_subtle = "#6c6f85"
+on_accent = "#eff1f5"
+
+cursor = "#dc8a78"
+cursor_text = "#eff1f5"
+selection_bg = "#ccd0da"
+selection_fg = "#4c4f69"
+border = "#bcc0cc"
+border_active = "#1e66f5"
+
+red = "#d20f39"
+orange = "#fe640b"
+yellow = "#df8e1d"
+green = "#40a02b"
+cyan = "#179299"
+blue = "#1e66f5"
+violet = "#8839ef"
+magenta = "#ea76cb"
+
+[ansi]
+normal = ["#5c5f77", "#d20f39", "#40a02b", "#df8e1d", "#1e66f5", "#ea76cb", "#179299", "#acb0be"]
+bright = ["#6c6f85", "#d20f39", "#40a02b", "#df8e1d", "#1e66f5", "#ea76cb", "#179299", "#bcc0cc"]
+
+[tools]
+nvim_plugin = "catppuccin/nvim"
+nvim_colorscheme = "catppuccin-latte"
+superfile_syntax = "catppuccin-latte"
+sofka_skin = "catppuccin-latte"

@@ -1,0 +1,43 @@
+[meta]
+name = "vesper"
+display_name = "Vesper"
+variant = "dark"
+
+[colors]
+bg = "#101010"
+bg_alt = "#1c1c1c"
+bg_highlight = "#282828"
+bg_crust = "#080808"
+
+fg = "#ffffff"
+fg_emphasis = "#ffffff"
+fg_bright = "#ffffff"
+fg_muted = "#656565"
+fg_subtle = "#a0a0a0"
+on_accent = "#101010"
+
+cursor = "#ffc799"
+cursor_text = "#101010"
+selection_bg = "#2a2a2a"
+selection_fg = "#ffffff"
+border = "#2c2c2c"
+border_active = "#ffc799"
+
+red = "#ff8080"
+orange = "#ffc799"
+yellow = "#ffc799"
+green = "#99ffe4"
+cyan = "#99ffe4"
+blue = "#a0a0a0"
+violet = "#c4a7e7"
+magenta = "#ff8080"
+
+[ansi]
+normal = ["#1c1c1c", "#ff8080", "#99ffe4", "#ffc799", "#a0a0a0", "#c4a7e7", "#99ffe4", "#ffffff"]
+bright = ["#656565", "#ff8080", "#99ffe4", "#ffc799", "#b8b8b8", "#d4bfff", "#b3fff0", "#ffffff"]
+
+[tools]
+nvim_plugin = ""
+nvim_colorscheme = "custom"
+superfile_syntax = "monokai"
+sofka_skin = "tokyo-night"

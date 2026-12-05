@@ -1,0 +1,43 @@
+[meta]
+name = "everforest-dark"
+display_name = "Everforest Dark"
+variant = "dark"
+
+[colors]
+bg = "#272e33"
+bg_alt = "#2e383c"
+bg_highlight = "#374145"
+bg_crust = "#1e2326"
+
+fg = "#d3c6aa"
+fg_emphasis = "#dfd3b8"
+fg_bright = "#efe6d2"
+fg_muted = "#7a8478"
+fg_subtle = "#9da9a0"
+on_accent = "#1e2326"
+
+cursor = "#a7c080"
+cursor_text = "#272e33"
+selection_bg = "#414b50"
+selection_fg = "#d3c6aa"
+border = "#495156"
+border_active = "#a7c080"
+
+red = "#e67e80"
+orange = "#e69875"
+yellow = "#dbbc7f"
+green = "#a7c080"
+cyan = "#83c092"
+blue = "#7fbbb3"
+violet = "#d699b6"
+magenta = "#d699b6"
+
+[ansi]
+normal = ["#2e383c", "#e67e80", "#a7c080", "#dbbc7f", "#7fbbb3", "#d699b6", "#83c092", "#d3c6aa"]
+bright = ["#7a8478", "#e67e80", "#a7c080", "#dbbc7f", "#7fbbb3", "#d699b6", "#83c092", "#efe6d2"]
+
+[tools]
+nvim_plugin = "neanias/everforest-nvim"
+nvim_colorscheme = "everforest"
+superfile_syntax = "evergarden"
+sofka_skin = "everforest"

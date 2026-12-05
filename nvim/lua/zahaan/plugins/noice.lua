@@ -6,9 +6,11 @@ return {
 		"MunifTanjim/nui.nvim",
 		{
 			"rcarriga/nvim-notify",
-			opts = {
-				background_colour = "#282828",
-			},
+			opts = function()
+				return {
+					background_colour = require("zahaan.theme").get().colors.bg,
+				}
+			end,
 		},
 	},
 	opts = {

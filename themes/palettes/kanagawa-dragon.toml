@@ -1,0 +1,43 @@
+[meta]
+name = "kanagawa-dragon"
+display_name = "Kanagawa Dragon"
+variant = "dark"
+
+[colors]
+bg = "#181616"
+bg_alt = "#282727"
+bg_highlight = "#393836"
+bg_crust = "#12120f"
+
+fg = "#c5c9c5"
+fg_emphasis = "#d5dad5"
+fg_bright = "#e6e0c2"
+fg_muted = "#737c73"
+fg_subtle = "#9e9b93"
+on_accent = "#181616"
+
+cursor = "#c8c093"
+cursor_text = "#181616"
+selection_bg = "#2d4f67"
+selection_fg = "#c5c9c5"
+border = "#625e5a"
+border_active = "#8ba4b0"
+
+red = "#c4746e"
+orange = "#b6927b"
+yellow = "#c4b28a"
+green = "#87a987"
+cyan = "#8ea4a2"
+blue = "#8ba4b0"
+violet = "#8992a7"
+magenta = "#a292a3"
+
+[ansi]
+normal = ["#12120f", "#c4746e", "#8a9a7b", "#c4b28a", "#8ba4b0", "#a292a3", "#8ea4a2", "#c8c093"]
+bright = ["#a6a69c", "#e46876", "#87a987", "#e6c384", "#7fb4ca", "#8992a7", "#7aa89f", "#c5c9c5"]
+
+[tools]
+nvim_plugin = "rebelot/kanagawa.nvim"
+nvim_colorscheme = "kanagawa-dragon"
+superfile_syntax = "gruvbox"
+sofka_skin = "kanagawa"

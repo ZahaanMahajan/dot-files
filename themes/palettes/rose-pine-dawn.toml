@@ -1,0 +1,43 @@
+[meta]
+name = "rose-pine-dawn"
+display_name = "Rose Pine Dawn"
+variant = "light"
+
+[colors]
+bg = "#faf4ed"
+bg_alt = "#fffaf3"
+bg_highlight = "#f2e9e1"
+bg_crust = "#f4ede8"
+
+fg = "#575279"
+fg_emphasis = "#464261"
+fg_bright = "#28253a"
+fg_muted = "#9893a5"
+fg_subtle = "#797593"
+on_accent = "#faf4ed"
+
+cursor = "#cecacd"
+cursor_text = "#575279"
+selection_bg = "#dfdad9"
+selection_fg = "#575279"
+border = "#dfdad9"
+border_active = "#286983"
+
+red = "#b4637a"
+orange = "#d7827e"
+yellow = "#ea9d34"
+green = "#286983"
+cyan = "#56949f"
+blue = "#286983"
+violet = "#907aa9"
+magenta = "#d7827e"
+
+[ansi]
+normal = ["#f2e9e1", "#b4637a", "#286983", "#ea9d34", "#56949f", "#907aa9", "#d7827e", "#575279"]
+bright = ["#9893a5", "#b4637a", "#286983", "#ea9d34", "#56949f", "#907aa9", "#d7827e", "#575279"]
+
+[tools]
+nvim_plugin = "rose-pine/neovim"
+nvim_colorscheme = "rose-pine-dawn"
+superfile_syntax = "rose-pine-dawn"
+sofka_skin = "rose-pine"

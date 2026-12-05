@@ -1,0 +1,43 @@
+[meta]
+name = "onedark"
+display_name = "One Dark"
+variant = "dark"
+
+[colors]
+bg = "#282c34"
+bg_alt = "#31353f"
+bg_highlight = "#3e4451"
+bg_crust = "#21252b"
+
+fg = "#abb2bf"
+fg_emphasis = "#c8ccd4"
+fg_bright = "#e6efff"
+fg_muted = "#5c6370"
+fg_subtle = "#848b98"
+on_accent = "#21252b"
+
+cursor = "#528bff"
+cursor_text = "#282c34"
+selection_bg = "#3e4451"
+selection_fg = "#e6efff"
+border = "#4b5263"
+border_active = "#61afef"
+
+red = "#e06c75"
+orange = "#d19a66"
+yellow = "#e5c07b"
+green = "#98c379"
+cyan = "#56b6c2"
+blue = "#61afef"
+violet = "#c678dd"
+magenta = "#c678dd"
+
+[ansi]
+normal = ["#282c34", "#e06c75", "#98c379", "#e5c07b", "#61afef", "#c678dd", "#56b6c2", "#abb2bf"]
+bright = ["#5c6370", "#e86671", "#a5e075", "#ebd09c", "#61afef", "#d58ce8", "#65c2cd", "#e6efff"]
+
+[tools]
+nvim_plugin = "navarasu/onedark.nvim"
+nvim_colorscheme = "onedark"
+superfile_syntax = "onedark"
+sofka_skin = "one-dark"
