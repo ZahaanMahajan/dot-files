@@ -2,7 +2,7 @@
 k9s:
   body:
     fgColor: "#839496"
-    bgColor: "default"
+    bgColor: "#030f14"
     logoColor: "#268bd2"
 
   info:
@@ -35,7 +35,7 @@ k9s:
 
     title:
       fgColor: "#839496"
-      bgColor: "default"
+      bgColor: "#030f14"
       highlightColor: "#2aa198"
       counterColor: "#6c71c4"
       filterColor: "#586e75"
@@ -43,7 +43,7 @@ k9s:
   views:
     table:
       fgColor: "#93a1a1"
-      bgColor: "default"
+      bgColor: "#030f14"
       cursorColor: "#268bd2"
 
       header:
@@ -58,4 +58,4 @@ k9s:
 
     logs:
       fgColor: "#eee8d5"
-      bgColor: "default"
+      bgColor: "#030f14"

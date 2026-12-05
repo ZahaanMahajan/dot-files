@@ -3,7 +3,7 @@ return {
 	name = "solarized-osaka",
 	display_name = "Solarized Osaka",
 	variant = "dark",
-	transparent = true,
+	transparent = false,
 	nvim_plugin = "craftzdog/solarized-osaka.nvim",
 	nvim_colorscheme = "solarized-osaka",
 	colors = {
