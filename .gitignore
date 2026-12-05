@@ -83,6 +83,7 @@ mimeapps.list
 # ------------------------------------------------------------
 .gsd-keyboard.settings-ported
 claude-code-prompt.md
+/themes/target/
 
 # ============================================================
 #  END OF .gitignore

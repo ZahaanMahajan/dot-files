@@ -6,17 +6,19 @@
 
 ```text
 ~/.config/themes/
+├── Cargo.toml                # Rust crate (ratatui-core/widgets/crossterm, clap, serde, toml, strsim)
+├── Cargo.lock                # Locked offline dependency graph
+├── src/
+│   ├── main.rs               # clap CLI entrypoint (`theme <name>`, `status`, `list`, `tui`)
+│   ├── palette.rs            # Palette schema, validation, TOML I/O, color derivation, fuzzy match
+│   ├── apply.rs              # 9 tool config generators, utimensat + async tmux live reload
+│   └── tui.rs                # ratatui Theme Studio TUI (live sync, mouse, inline hex editor)
 ├── current.toml              # Active theme name + shared transparent & opacity flags
-├── apply.py                  # Python 3 stdlib (tomllib) generator + live-reload dispatcher
-├── bin/theme                 # CLI entrypoint (`theme <name>`, `theme list`, `theme transparent`)
-├── shell.sh                  # Optional bash PATH/alias snippet for ~/.bashrc or ~/.aliases.d/
-└── palettes/
-    ├── solarized-osaka.toml
-    ├── gruvbox-dark.toml
-    ├── tokyonight.toml
-    ├── catppuccin-mocha.toml
-    ├── rose-pine.toml
-    └── catppuccin-latte.toml
+├── bin/
+│   ├── theme                 # Wrapper invoking release binary (auto-builds if absent)
+│   └── theme-tui             # Launches `theme tui`
+├── shell.sh                  # Bash PATH & helper snippet sourced from ~/.bashrc
+└── palettes/                 # 26 canonical theme TOML palettes (22 dark, 4 light)
         │
         ├──▶ alacritty/theme.toml               (imported via [general] import in alacritty.toml)
         ├──▶ wezterm/theme.lua                  (loaded via dofile in wezterm.lua; live-reloaded)
@@ -71,4 +73,7 @@
 - [x] Add `render_palette_toml` / `save_palette` and `tui`/`ui`/`studio` subcommands to `themes/apply.py` (with quiet live reload during TUI).
 - [x] Implement zero-dependency 24-bit TrueColor TUI (`themes/tui.py`, `themes/bin/theme-tui`) with selectable palette list, live terminal sync (debounced `j/k` + `Enter` + `u` undo), transparency/opacity controls, New Theme modal (`n`), built-in field/hex editor (`e`, `[`/`]` shade nudges, `a` auto-derive), `$EDITOR` (`O`) handoff, and delete confirmation (`d`).
 - [x] Verify headless render geometry, editor round-trip, and live PTY interaction (`theme tui`).
-- [x] Expand theme catalog to 26 unique palettes (`22` dark, `4` light), enrich Neovim `zahaan.theme` (`zahaan-palette` + 10 curated plugins), add `PgUp`/`PgDn` + position counter in `tui.py`, and verify all 26 themes across all 9 components.
+### Phase 8 — Rust Rewrite (CLI + `ratatui` TUI)
+- [x] Rewrite `apply.py` + `tui.py` as compiled Rust crate (`themes/Cargo.toml`, `src/{main,palette,apply,tui}.rs`) using offline-cached `ratatui-core`/`ratatui-widgets`/`ratatui-crossterm`, `crossterm`, `clap`, `serde`, `toml`, `regex`, `strsim`, `libc`.
+- [x] Replace `tmux` blocking reload during TUI live-sync with non-blocking background thread + `libc::utimensat` for WezTerm, add mouse click/wheel support, ignore `/themes/target/` in `.gitignore`, and update `bin/theme` & `shell.sh`.
+- [x] Benchmark Rust binary vs Python, verify all CLI error paths, all 26 palettes, and live PTY `ratatui` TUI round-trip, then remove `apply.py`, `tui.py`, and `__pycache__`.

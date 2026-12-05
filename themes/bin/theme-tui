@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec python3 "$HOME/.config/themes/apply.py" tui "$@"
+exec "$HOME/.config/themes/bin/theme" tui "$@"
