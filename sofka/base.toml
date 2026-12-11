@@ -1,0 +1,10 @@
+default_namespace = "kube-system"
+default_resource = "deployments"
+readonly = false
+favorite_namespaces = ["kube-system", "monitoring"]
+
+[ui]
+logo = false
+
+[aliases]
+dep = "deployments"

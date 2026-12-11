@@ -1,0 +1,26 @@
+{
+  "name": "Solarized Osaka",
+  "base": "dark-ansi",
+  "palette": {
+    "bg": "#030f14",
+    "bgAlt": "#073642",
+    "bgCrust": "#010a0d",
+    "fg": "#839496",
+    "fgMuted": "#586e75",
+    "accent": "#2aa198",
+    "blue": "#268bd2",
+    "yellow": "#b58900",
+    "green": "#859900",
+    "red": "#dc322f",
+    "magenta": "#d33682"
+  },
+  "overrides": {
+    "claude": "#cb4b16",
+    "permission": "#268bd2",
+    "success": "#859900",
+    "warning": "#b58900",
+    "error": "#dc322f",
+    "secondaryText": "#586e75",
+    "secondaryBorder": "#586e75"
+  }
+}

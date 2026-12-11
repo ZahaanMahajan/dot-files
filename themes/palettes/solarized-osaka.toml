@@ -34,7 +34,7 @@ magenta = "#d33682"
 
 [ansi]
 normal = ["#073642", "#dc322f", "#859900", "#b58900", "#268bd2", "#d33682", "#2aa198", "#eee8d5"]
-bright = ["#030f14", "#cb4b16", "#586e75", "#657b83", "#839496", "#6c71c4", "#93a1a1", "#fdf6e3"]
+bright = ["#586e75", "#cb4b16", "#586e75", "#657b83", "#839496", "#6c71c4", "#93a1a1", "#fdf6e3"]
 
 [tools]
 nvim_plugin = "craftzdog/solarized-osaka.nvim"

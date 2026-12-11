@@ -3,6 +3,37 @@ vim.g.mapleader = " "
 vim.opt.encoding = "utf-8"
 vim.opt.fileencoding = "utf-8"
 
+-- Sync with the universal system clipboard (wl-copy/xclip locally, OSC 52 over SSH)
+vim.opt.clipboard = "unnamedplus"
+if (vim.env.SSH_TTY or vim.env.SSH_CONNECTION) and not vim.env.WAYLAND_DISPLAY and not vim.env.DISPLAY then
+	local osc52 = require("vim.ui.clipboard.osc52")
+	local function paste_unnamed()
+		return {
+			vim.fn.split(vim.fn.getreg(""), "\n"),
+			vim.fn.getregtype(""),
+		}
+	end
+	vim.g.clipboard = {
+		name = "OSC 52",
+		copy = {
+			["+"] = osc52.copy("+"),
+			["*"] = osc52.copy("*"),
+		},
+		paste = {
+			["+"] = paste_unnamed,
+			["*"] = paste_unnamed,
+		},
+	}
+end
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+	desc = "Highlight yanked text",
+	group = vim.api.nvim_create_augroup("zahaan-highlight-yank", { clear = true }),
+	callback = function()
+		vim.hl.on_yank()
+	end,
+})
+
 vim.opt.number = true
 vim.opt.relativenumber = true
 
