@@ -1,23 +1,146 @@
 -- lua/zahaan/theme.lua
--- Shared runtime theme loader, color-pinning pass, fallback palette, and live reload.
+-- Shared runtime theme loader (reads themes/current.toml + palettes/*.toml directly),
+-- color-pinning pass, fallback palette, and live reload.
 
 local M = {}
 
-local theme_file = vim.fn.stdpath("config") .. "/lua/zahaan/theme_current.lua"
-local last_mtime_sec = nil
-local last_mtime_nsec = nil
-
-function M.get()
-	package.loaded["zahaan.theme_current"] = nil
-	local ok, data = pcall(require, "zahaan.theme_current")
-	if ok and type(data) == "table" then
-		return data
+local function resolve_themes_dir()
+	local candidates = {}
+	if vim.env.THEMES_DIR and vim.env.THEMES_DIR ~= "" then
+		table.insert(candidates, vim.env.THEMES_DIR)
 	end
-	-- Safe fallback before themes/apply.py runs for the first time
+	if vim.env.XDG_CONFIG_HOME and vim.env.XDG_CONFIG_HOME ~= "" then
+		table.insert(candidates, vim.env.XDG_CONFIG_HOME .. "/themes")
+	end
+	local cfg_parent = vim.fn.fnamemodify(vim.fn.resolve(vim.fn.stdpath("config")), ":h")
+	table.insert(candidates, cfg_parent .. "/themes")
+	if vim.env.HOME and vim.env.HOME ~= "" then
+		table.insert(candidates, vim.env.HOME .. "/.config/themes")
+	end
+	for _, dir in ipairs(candidates) do
+		if vim.fn.isdirectory(dir .. "/palettes") == 1 then
+			return dir
+		end
+	end
+	return candidates[1]
+end
+
+local themes_dir = resolve_themes_dir()
+local current_file = themes_dir .. "/current.toml"
+
+local last_current_sec, last_current_nsec = nil, nil
+local last_palette_sec, last_palette_nsec = nil, nil
+local last_palette_file = nil
+local cached_theme = nil
+
+local function trim(s)
+	return (s:gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+local function strip_comment(line)
+	local in_dq, in_sq, escaped = false, false, false
+	for i = 1, #line do
+		local ch = line:sub(i, i)
+		if escaped then
+			escaped = false
+		elseif in_dq then
+			if ch == "\\" then
+				escaped = true
+			elseif ch == '"' then
+				in_dq = false
+			end
+		elseif in_sq then
+			if ch == "'" then
+				in_sq = false
+			end
+		else
+			if ch == '"' then
+				in_dq = true
+			elseif ch == "'" then
+				in_sq = true
+			elseif ch == "#" then
+				return line:sub(1, i - 1)
+			end
+		end
+	end
+	return line
+end
+
+local function parse_toml_value(raw)
+	raw = trim(raw)
+	if raw == "true" then
+		return true
+	elseif raw == "false" then
+		return false
+	end
+	local dq = raw:match('^"(.*)"$')
+	if dq ~= nil then
+		return (dq:gsub('\\"', '"'):gsub("\\\\", "\\"))
+	end
+	local sq = raw:match("^'(.*)'$")
+	if sq ~= nil then
+		return sq
+	end
+	local arr_body = raw:match("^%[(.*)%]$")
+	if arr_body ~= nil then
+		local list = {}
+		for item in arr_body:gmatch("[^,]+") do
+			local parsed = parse_toml_value(item)
+			if parsed ~= nil and parsed ~= "" then
+				table.insert(list, parsed)
+			end
+		end
+		return list
+	end
+	local num = tonumber(raw)
+	if num ~= nil then
+		return num
+	end
+	return raw
+end
+
+local function parse_simple_toml(path)
+	local f = io.open(path, "r")
+	if not f then
+		return nil
+	end
+	local root = {}
+	local section = nil
+	for line in f:lines() do
+		local clean = trim(strip_comment(line))
+		if clean ~= "" then
+			local sec = clean:match("^%[([%w_%.%-]+)%]$")
+			if sec then
+				root[sec] = root[sec] or {}
+				section = root[sec]
+			else
+				local k, v = clean:match("^([%w_%-]+)%s*=%s*(.+)$")
+				if k and v then
+					local target = section or root
+					target[k] = parse_toml_value(v)
+				end
+			end
+		end
+	end
+	f:close()
+	return root
+end
+
+local function stat_mtime(path)
+	local stat = vim.uv.fs_stat(path)
+	if stat and stat.mtime then
+		return stat.mtime.sec, stat.mtime.nsec
+	end
+	return nil, nil
+end
+
+local function fallback_theme()
 	return {
 		name = "solarized-osaka",
+		display_name = "Solarized Osaka",
 		variant = "dark",
 		transparent = false,
+		opacity = 0.95,
 		nvim_plugin = "craftzdog/solarized-osaka.nvim",
 		nvim_colorscheme = "solarized-osaka",
 		colors = {
@@ -46,7 +169,64 @@ function M.get()
 			violet = "#6c71c4",
 			magenta = "#d33682",
 		},
+		ansi = {},
 	}
+end
+
+function M.get()
+	local c_sec, c_nsec = stat_mtime(current_file)
+	local state = parse_simple_toml(current_file) or {}
+	local theme_name = type(state.theme) == "string" and state.theme ~= "" and state.theme or "solarized-osaka"
+	local palette_file = themes_dir .. "/palettes/" .. theme_name .. ".toml"
+	local p_sec, p_nsec = stat_mtime(palette_file)
+
+	if
+		cached_theme
+		and c_sec == last_current_sec
+		and c_nsec == last_current_nsec
+		and palette_file == last_palette_file
+		and p_sec == last_palette_sec
+		and p_nsec == last_palette_nsec
+	then
+		return cached_theme
+	end
+
+	local pal = parse_simple_toml(palette_file)
+	if not pal or type(pal.colors) ~= "table" then
+		return fallback_theme()
+	end
+
+	local meta = type(pal.meta) == "table" and pal.meta or {}
+	local tools = type(pal.tools) == "table" and pal.tools or {}
+	local ansi_tbl = type(pal.ansi) == "table" and pal.ansi or {}
+
+	local ansi = {}
+	if type(ansi_tbl.normal) == "table" then
+		for i, col in ipairs(ansi_tbl.normal) do
+			ansi[i - 1] = col
+		end
+	end
+	if type(ansi_tbl.bright) == "table" then
+		for i, col in ipairs(ansi_tbl.bright) do
+			ansi[i + 7] = col
+		end
+	end
+
+	cached_theme = {
+		name = meta.name or theme_name,
+		display_name = meta.display_name or theme_name,
+		variant = meta.variant == "light" and "light" or "dark",
+		transparent = state.transparent == true,
+		opacity = type(state.opacity) == "number" and state.opacity or 0.95,
+		nvim_plugin = tools.nvim_plugin or "",
+		nvim_colorscheme = (tools.nvim_colorscheme and tools.nvim_colorscheme ~= "") and tools.nvim_colorscheme or "custom",
+		colors = pal.colors,
+		ansi = ansi,
+	}
+	last_current_sec, last_current_nsec = c_sec, c_nsec
+	last_palette_file = palette_file
+	last_palette_sec, last_palette_nsec = p_sec, p_nsec
+	return cached_theme
 end
 
 function M.is_plugin(repo)
@@ -376,14 +556,15 @@ local function refresh_ui_plugins(t)
 end
 
 local function record_mtime()
-	local stat = vim.uv.fs_stat(theme_file)
-	if stat and stat.mtime then
-		last_mtime_sec = stat.mtime.sec
-		last_mtime_nsec = stat.mtime.nsec
-	end
+	last_current_sec, last_current_nsec = stat_mtime(current_file)
+	local state = parse_simple_toml(current_file) or {}
+	local theme_name = type(state.theme) == "string" and state.theme ~= "" and state.theme or "solarized-osaka"
+	last_palette_file = themes_dir .. "/palettes/" .. theme_name .. ".toml"
+	last_palette_sec, last_palette_nsec = stat_mtime(last_palette_file)
 end
 
 function M.apply()
+	cached_theme = nil
 	local t = M.get()
 	vim.o.background = t.variant or "dark"
 	configure_plugin_options(t)
@@ -415,11 +596,18 @@ function M.setup_live_reload()
 	vim.api.nvim_create_autocmd("FocusGained", {
 		group = group,
 		callback = function()
-			local stat = vim.uv.fs_stat(theme_file)
-			if not stat or not stat.mtime then
-				return
-			end
-			if stat.mtime.sec ~= last_mtime_sec or stat.mtime.nsec ~= last_mtime_nsec then
+			local c_sec, c_nsec = stat_mtime(current_file)
+			local state = parse_simple_toml(current_file) or {}
+			local theme_name = type(state.theme) == "string" and state.theme ~= "" and state.theme or "solarized-osaka"
+			local pal_file = themes_dir .. "/palettes/" .. theme_name .. ".toml"
+			local p_sec, p_nsec = stat_mtime(pal_file)
+			if
+				c_sec ~= last_current_sec
+				or c_nsec ~= last_current_nsec
+				or pal_file ~= last_palette_file
+				or p_sec ~= last_palette_sec
+				or p_nsec ~= last_palette_nsec
+			then
 				M.apply()
 			end
 		end,
@@ -427,7 +615,7 @@ function M.setup_live_reload()
 
 	pcall(vim.api.nvim_create_user_command, "ThemeReload", function()
 		M.apply()
-	end, { desc = "Reload active theme from zahaan.theme_current" })
+	end, { desc = "Reload active theme from themes/current.toml" })
 end
 
 return M

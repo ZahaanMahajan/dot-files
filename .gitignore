@@ -79,6 +79,21 @@ mimeapps.list
 
 
 # ------------------------------------------------------------
+#  GENERATED THEME FILES (sourced from /themes/current.toml)
+# ------------------------------------------------------------
+/alacritty/theme.toml
+/htop/htoprc
+/k9s/skins/current.yaml
+/kitty/theme.conf
+/nvim/lua/zahaan/theme_current.lua
+/sofka/config.toml
+/starship/starship.toml
+/superfile/config.toml
+/superfile/theme/current.toml
+/tmux/theme.conf
+/wezterm/theme.lua
+
+# ------------------------------------------------------------
 #  MISC
 # ------------------------------------------------------------
 .gsd-keyboard.settings-ported
