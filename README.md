@@ -10,9 +10,61 @@ A multi-themed terminal, editor, and DevOps workspace driven from a **single sou
 
 Switch between **26 built-in themes** (`22` dark, `4` light) or write your own live inside **Theme Studio** (`theme ui`), keeping every terminal, prompt, multiplexer, editor, and TUI in sync:
 
-| Solarized Osaka | Gruvbox Dark Hard | Ayu Dark |
-| :---: | :---: | :---: |
-| ![Solarized Osaka](assets/theme-solarized-osaka.png) | ![Gruvbox Dark Hard](assets/theme-gruvbox-dark.png) | ![Ayu Dark](assets/theme-ayu-dark.png) |
+### Dark Themes (22)
+
+| 0x96f (`0x96f`) | Ayu Dark (`ayu-dark`) |
+| :---: | :---: |
+| ![0x96f](assets/01-0x96f.png) | ![Ayu Dark](assets/02-ayu-dark.png) |
+
+| Catppuccin Frappe (`catppuccin-frappe`) | Catppuccin Macchiato (`catppuccin-macchiato`) |
+| :---: | :---: |
+| ![Catppuccin Frappe](assets/03-catppuccin-frappe.png) | ![Catppuccin Macchiato](assets/05-catppuccin-macchiato.png) |
+
+| Catppuccin Mocha (`catppuccin-mocha`) | Dracula (`dracula`) |
+| :---: | :---: |
+| ![Catppuccin Mocha](assets/06-catppuccin-mocha.png) | ![Dracula](assets/07-dracula.png) |
+
+| Everforest Dark (`everforest-dark`) | Gruvbox Dark Hard (`gruvbox-dark`) |
+| :---: | :---: |
+| ![Everforest Dark](assets/08-everforest-dark.png) | ![Gruvbox Dark Hard](assets/09-gruvbox-dark.png) |
+
+| Kanagawa Dragon (`kanagawa-dragon`) | Kanagawa Wave (`kanagawa-wave`) |
+| :---: | :---: |
+| ![Kanagawa Dragon](assets/11-kanagawa-dragon.png) | ![Kanagawa Wave](assets/12-kanagawa-wave.png) |
+
+| Monokai Pro (`monokai-pro`) | Nightfox (`nightfox`) |
+| :---: | :---: |
+| ![Monokai Pro](assets/13-monokai-pro.png) | ![Nightfox](assets/14-nightfox.png) |
+
+| Nord (`nord`) | One Dark (`onedark`) |
+| :---: | :---: |
+| ![Nord](assets/15-nord.png) | ![One Dark](assets/16-onedark.png) |
+
+| Oxocarbon (`oxocarbon`) | Poimandres (`poimandres`) |
+| :---: | :---: |
+| ![Oxocarbon](assets/17-oxocarbon.png) | ![Poimandres](assets/18-poimandres.png) |
+
+| Rose Pine (`rose-pine`) | Rose Pine Moon (`rose-pine-moon`) |
+| :---: | :---: |
+| ![Rose Pine](assets/19-rose-pine.png) | ![Rose Pine Moon](assets/21-rose-pine-moon.png) |
+
+| Solarized Osaka (`solarized-osaka`) | Tokyo Night (`tokyonight`) |
+| :---: | :---: |
+| ![Solarized Osaka](assets/22-solarized-osaka.png) | ![Tokyo Night](assets/23-tokyonight.png) |
+
+| Tokyo Night Storm (`tokyonight-storm`) | Vesper (`vesper`) |
+| :---: | :---: |
+| ![Tokyo Night Storm](assets/25-tokyonight-storm.png) | ![Vesper](assets/26-vesper.png) |
+
+### Light Themes (4)
+
+| Catppuccin Latte (`catppuccin-latte`) | Gruvbox Light (`gruvbox-light`) |
+| :---: | :---: |
+| ![Catppuccin Latte](assets/04-catppuccin-latte.png) | ![Gruvbox Light](assets/10-gruvbox-light.png) |
+
+| Rose Pine Dawn (`rose-pine-dawn`) | Tokyo Night Day (`tokyonight-day`) |
+| :---: | :---: |
+| ![Rose Pine Dawn](assets/20-rose-pine-dawn.png) | ![Tokyo Night Day](assets/24-tokyonight-day.png) |
 
 ---
 
