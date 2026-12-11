@@ -1,9 +1,10 @@
 use crate::palette::{Palette, ThemePaths, ThemeState, load_palette, save_state, write_text};
 use regex::Regex;
 use std::collections::BTreeMap;
-use std::ffi::CString;
+use std::ffi::{CString, OsStr};
 use std::fs;
 use std::os::unix::ffi::OsStrExt;
+use std::os::unix::fs::FileTypeExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -884,39 +885,117 @@ fn find_gui_kitty_pids() -> Vec<libc::pid_t> {
     pids
 }
 
-fn reload_kitty_sync(opacity: f64) {
-    for pid in find_gui_kitty_pids() {
-        // SAFETY: pid belongs to a live GUI kitty process discovered in /proc.
-        unsafe {
-            libc::kill(pid, libc::SIGUSR1);
-        }
-    }
+fn parse_kitty_socket_pid(target: &str) -> Option<libc::pid_t> {
+    let path_str = target.strip_prefix("unix:").unwrap_or(target);
+    let file_name = Path::new(path_str).file_name()?.to_str()?;
+    file_name.strip_prefix("kitty-")?.parse::<libc::pid_t>().ok()
+}
 
-    let mut targets: Vec<String> = Vec::new();
+fn collect_kitty_targets(gui_pids: &[libc::pid_t]) -> Vec<(Option<libc::pid_t>, String)> {
+    let mut targets: Vec<(Option<libc::pid_t>, String)> = Vec::new();
+    let mut seen: Vec<String> = Vec::new();
+
     if let Ok(listen) = std::env::var("KITTY_LISTEN_ON")
         && !listen.is_empty()
     {
-        targets.push(listen);
+        let pid = parse_kitty_socket_pid(&listen).or_else(|| {
+            std::env::var("KITTY_PID")
+                .ok()
+                .and_then(|s| s.parse::<libc::pid_t>().ok())
+        });
+        seen.push(listen.clone());
+        targets.push((pid, listen));
     }
+
     if let Ok(entries) = fs::read_dir("/tmp") {
         for entry in entries.flatten() {
             let name = entry.file_name();
             let name_str = name.to_string_lossy();
-            if name_str.starts_with("kitty-") {
-                let target = format!("unix:{}", entry.path().display());
-                if !targets.contains(&target) {
-                    targets.push(target);
-                }
+            if !name_str.starts_with("kitty-") {
+                continue;
+            }
+            if !entry.file_type().map(|ft| ft.is_socket()).unwrap_or(false) {
+                continue;
+            }
+            let pid = parse_kitty_socket_pid(&name_str);
+            if let Some(p) = pid
+                && !gui_pids.contains(&p)
+            {
+                continue;
+            }
+            let target = format!("unix:{}", entry.path().display());
+            if !seen.contains(&target) {
+                seen.push(target.clone());
+                targets.push((pid, target));
             }
         }
     }
+
+    targets
+}
+
+fn run_kitten_rc<I, S>(args: I) -> bool
+where
+    I: IntoIterator<Item = S>,
+    S: AsRef<OsStr>,
+{
+    Command::new("kitten")
+        .args(args)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map(|s| s.success())
+        .unwrap_or(false)
+}
+
+fn reload_kitty_sync(opacity: f64, kitty_theme_conf: &Path) {
+    let gui_pids = find_gui_kitty_pids();
+    let targets = collect_kitty_targets(&gui_pids);
     let op_str = format!("{opacity:.2}");
-    for target in targets {
-        let _ = Command::new("kitten")
-            .args(["@", "--to", &target, "set-background-opacity", "-a", &op_str])
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status();
+    let theme_arg = kitty_theme_conf.as_os_str();
+    let has_theme_conf = kitty_theme_conf.exists();
+
+    let mut updated_pids: Vec<libc::pid_t> = Vec::new();
+    for (maybe_pid, target) in targets {
+        let colors_ok = if has_theme_conf {
+            run_kitten_rc([
+                OsStr::new("@"),
+                OsStr::new("--to"),
+                OsStr::new(&target),
+                OsStr::new("set-colors"),
+                OsStr::new("--all"),
+                OsStr::new("--configured"),
+                theme_arg,
+            ])
+        } else {
+            true
+        };
+        let opacity_ok = run_kitten_rc([
+            "@",
+            "--to",
+            &target,
+            "set-background-opacity",
+            "--all",
+            &op_str,
+        ]);
+        if colors_ok
+            && opacity_ok
+            && let Some(pid) = maybe_pid
+            && !updated_pids.contains(&pid)
+        {
+            updated_pids.push(pid);
+        }
+    }
+
+    // Fall back to SIGUSR1 only for GUI kitty PIDs without a working RC socket,
+    // since SIGUSR1 triggers load_config_file and resets live OS-window font sizes.
+    for pid in gui_pids {
+        if !updated_pids.contains(&pid) {
+            // SAFETY: pid belongs to a live GUI kitty process discovered in /proc.
+            unsafe {
+                libc::kill(pid, libc::SIGUSR1);
+            }
+        }
     }
 }
 
@@ -930,6 +1009,7 @@ fn reload_live_tools(config_root: &Path, state: &ThemeState, dry_run: bool, asyn
     }
     let tmux_conf = config_root.join("tmux").join("tmux.conf");
     let fzf_opts = config_root.join("fzf").join("opts");
+    let kitty_theme_conf = config_root.join("kitty").join("theme.conf");
     let has_tmux = tmux_conf.exists();
     let opacity = state.effective_opacity();
 
@@ -938,13 +1018,13 @@ fn reload_live_tools(config_root: &Path, state: &ThemeState, dry_run: bool, asyn
             if has_tmux {
                 reload_tmux_sync(&tmux_conf, &fzf_opts);
             }
-            reload_kitty_sync(opacity);
+            reload_kitty_sync(opacity, &kitty_theme_conf);
         });
     } else {
         if has_tmux {
             reload_tmux_sync(&tmux_conf, &fzf_opts);
         }
-        reload_kitty_sync(opacity);
+        reload_kitty_sync(opacity, &kitty_theme_conf);
     }
 }
 
@@ -1142,5 +1222,14 @@ mod tests {
         assert!(out_trans.contains("--color=light"));
         assert!(out_trans.contains("bg+:#131721,bg:-1"));
         assert!(out_trans.contains("border:#2d3444,gutter:-1"));
+    }
+
+    #[test]
+    fn parses_kitty_socket_pids() {
+        assert_eq!(parse_kitty_socket_pid("unix:/tmp/kitty-131392"), Some(131392));
+        assert_eq!(parse_kitty_socket_pid("/tmp/kitty-42"), Some(42));
+        assert_eq!(parse_kitty_socket_pid("kitty-99"), Some(99));
+        assert_eq!(parse_kitty_socket_pid("unix:/tmp/kitty-custom"), None);
+        assert_eq!(parse_kitty_socket_pid("tcp:127.0.0.1:5000"), None);
     }
 }
