@@ -82,6 +82,7 @@ mimeapps.list
 #  GENERATED THEME FILES (sourced from /themes/current.toml)
 # ------------------------------------------------------------
 /alacritty/theme.toml
+/fzf/opts
 /htop/htoprc
 /k9s/skins/current.yaml
 /kitty/theme.conf
