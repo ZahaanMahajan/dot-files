@@ -1,3 +1,4 @@
-theme = "nightfox"
+theme = "solarized-osaka"
 transparent = true
-opacity = 0.90
+opacity = 0.85
+blur = 32
