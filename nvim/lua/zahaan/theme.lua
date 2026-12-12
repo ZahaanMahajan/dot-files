@@ -237,9 +237,11 @@ function M.apply_float_highlights(t)
 	t = t or M.get()
 	local c = t.colors
 	local float_bg = t.transparent and "NONE" or c.bg_alt
-	vim.api.nvim_set_hl(0, "NormalFloat", { fg = c.fg, bg = float_bg })
-	vim.api.nvim_set_hl(0, "FloatBorder", { fg = c.border_active, bg = float_bg })
-	vim.api.nvim_set_hl(0, "FloatTitle", { fg = c.cyan, bg = float_bg, bold = true })
+	local hl = vim.api.nvim_set_hl
+	hl(0, "NormalFloat", { fg = c.fg, bg = float_bg })
+	hl(0, "FloatBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "FloatTitle", { fg = c.cyan, bg = float_bg, bold = true })
+	hl(0, "FloatFooter", { fg = c.fg_muted, bg = float_bg })
 end
 
 function M.apply_alignment_highlights(t)
@@ -247,6 +249,7 @@ function M.apply_alignment_highlights(t)
 	local c = t.colors
 	local bg = t.transparent and "NONE" or c.bg
 	local bg_alt = t.transparent and "NONE" or c.bg_alt
+	local float_bg = bg_alt
 
 	local hl = vim.api.nvim_set_hl
 	hl(0, "Normal", { fg = c.fg, bg = bg })
@@ -255,6 +258,8 @@ function M.apply_alignment_highlights(t)
 	hl(0, "EndOfBuffer", { fg = c.bg_alt, bg = bg })
 	hl(0, "MsgArea", { fg = c.fg, bg = bg })
 	hl(0, "WinSeparator", { fg = c.border, bg = bg })
+	hl(0, "VertSplit", { link = "WinSeparator" })
+	hl(0, "NvimTreeWinSeparator", { link = "WinSeparator" })
 	hl(0, "LineNr", { fg = c.fg_muted, bg = bg })
 	hl(0, "CursorLineNr", { fg = c.yellow, bg = bg, bold = true })
 	hl(0, "CursorLine", { bg = c.bg_alt })
@@ -264,11 +269,38 @@ function M.apply_alignment_highlights(t)
 	hl(0, "Pmenu", { fg = c.fg, bg = bg_alt })
 	hl(0, "PmenuSel", { fg = c.on_accent, bg = c.blue, bold = true })
 	hl(0, "StatusLine", { fg = c.fg_bright, bg = c.bg_alt })
-	hl(0, "StatusLineNC", { fg = c.fg_muted, bg = bg })
+	hl(0, "StatusLineNC", { fg = c.fg_muted, bg = bg_alt })
 	hl(0, "InclineNormal", { fg = c.on_accent, bg = c.cyan, bold = true })
 	hl(0, "InclineNormalNC", { fg = c.fg_muted, bg = c.bg_alt })
 	hl(0, "NvimTreeFolderArrowClosed", { fg = c.cyan })
 	hl(0, "NvimTreeFolderArrowOpen", { fg = c.cyan })
+
+	hl(0, "TelescopeNormal", { fg = c.fg, bg = float_bg })
+	hl(0, "TelescopeBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "TelescopePromptNormal", { fg = c.fg_bright, bg = float_bg })
+	hl(0, "TelescopePromptBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "TelescopeResultsNormal", { fg = c.fg, bg = float_bg })
+	hl(0, "TelescopeResultsBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "TelescopePreviewNormal", { fg = c.fg, bg = float_bg })
+	hl(0, "TelescopePreviewBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "TelescopeTitle", { fg = c.on_accent, bg = c.blue, bold = true })
+	hl(0, "TelescopePromptTitle", { fg = c.on_accent, bg = c.cyan, bold = true })
+	hl(0, "TelescopeResultsTitle", { fg = c.on_accent, bg = c.blue, bold = true })
+	hl(0, "TelescopePreviewTitle", { fg = c.on_accent, bg = c.green, bold = true })
+	hl(0, "TelescopeSelection", { fg = c.fg_bright, bg = c.bg_highlight, bold = true })
+	hl(0, "TelescopeMatching", { fg = c.yellow, bold = true })
+
+	hl(0, "NoiceCmdlinePopup", { fg = c.fg, bg = float_bg })
+	hl(0, "NoiceCmdlinePopupBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "NoiceCmdlinePopupTitle", { fg = c.cyan, bg = float_bg, bold = true })
+	hl(0, "NoiceCmdlineIcon", { fg = c.cyan, bg = float_bg })
+	hl(0, "NoicePopup", { fg = c.fg, bg = float_bg })
+	hl(0, "NoicePopupBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "NoiceConfirm", { fg = c.fg, bg = float_bg })
+	hl(0, "NoiceConfirmBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "NoicePopupmenu", { fg = c.fg, bg = float_bg })
+	hl(0, "NoicePopupmenuBorder", { fg = c.border_active, bg = float_bg })
+	hl(0, "LspInfoBorder", { fg = c.border_active, bg = float_bg })
 
 	M.apply_float_highlights(t)
 end
@@ -534,9 +566,9 @@ function M.lualine_theme(t)
 			a = { bg = c.yellow, fg = c.on_accent, gui = "bold" },
 		},
 		inactive = {
-			a = { bg = c.bg, fg = c.fg_muted },
-			b = { bg = c.bg, fg = c.fg_muted },
-			c = { bg = c.bg, fg = c.fg_muted },
+			a = { bg = c.bg_alt, fg = c.fg_muted },
+			b = { bg = c.bg_alt, fg = c.fg_muted },
+			c = { bg = c.bg_alt, fg = c.fg_muted },
 		},
 	}
 end

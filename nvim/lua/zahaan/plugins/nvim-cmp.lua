@@ -30,6 +30,16 @@ return {
 			completion = {
 				completeopt = "menu,menuone,preview,noselect",
 			},
+			window = {
+				completion = cmp.config.window.bordered({
+					border = "rounded",
+					winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
+				}),
+				documentation = cmp.config.window.bordered({
+					border = "rounded",
+					winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,Search:None",
+				}),
+			},
 			snippet = { -- configure how nvim-cmp interacts with snippet engine
 				expand = function(args)
 					luasnip.lsp_expand(args.body)
