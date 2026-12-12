@@ -203,6 +203,7 @@ pub struct AppState {
     paths: ThemePaths,
     state: ThemeState,
     initial_state: ThemeState,
+    last_blur: u32,
     palettes: BTreeMap<String, Palette>,
     names: Vec<String>,
     cursor: usize,
@@ -236,10 +237,12 @@ impl AppState {
         let mut list_state = ListState::default();
         list_state.select(Some(cursor));
 
+        let last_blur = if state.blur > 0 { state.blur } else { 32 };
         Ok(Self {
             paths,
             initial_state: state.clone(),
             state,
+            last_blur,
             palettes,
             status_msg: format!("Loaded {} themes from {}", names.len(), "~/.config/themes/palettes"),
             names,
@@ -327,10 +330,11 @@ impl AppState {
                 self.state = next_state;
                 self.palettes.insert(palette.name.clone(), palette.clone());
                 self.status_msg = format!(
-                    "{label}: {} ({} {:.2}) [{ms}ms]",
+                    "{label}: {} ({} {:.2}, blur {}) [{ms}ms]",
                     palette.name,
                     if self.state.transparent { "transparent" } else { "opaque" },
-                    self.state.opacity
+                    self.state.opacity,
+                    self.state.effective_blur()
                 );
                 self.status_kind = StatusKind::Ok;
                 true
@@ -786,9 +790,9 @@ pub fn draw_app(frame: &mut Frame<'_>, app: &mut AppState) {
 
     // Header bar
     let trans_txt = if app.state.transparent {
-        format!("transparent {:.2}", app.state.opacity)
+        format!("transparent {:.2} · blur {}", app.state.opacity, app.state.blur)
     } else {
-        "opaque".to_string()
+        format!("opaque · blur {}", app.state.blur)
     };
     let live_txt = if app.live_sync { "LIVE ON" } else { "LIVE OFF" };
     let mut header_spans = vec![
@@ -1171,6 +1175,8 @@ pub fn draw_app(frame: &mut Frame<'_>, app: &mut AppState) {
             ("/", "Filter"),
             ("t", "Transp"),
             ("+/-", "Opacity"),
+            ("[/]", "Blur"),
+            ("b", "Blur0"),
             ("v", "Live"),
             ("u", "Undo"),
             ("q", "Quit"),
@@ -1468,6 +1474,7 @@ fn save_editor(app: &mut AppState) {
         theme: saved_name,
         transparent: app.state.transparent,
         opacity: app.state.opacity,
+        blur: app.state.blur,
     };
     app.apply_state_now(next_state, "Saved & applied");
 }
@@ -1670,6 +1677,7 @@ fn handle_editor_key(
                     theme: loaded.name,
                     transparent: app.state.transparent,
                     opacity: app.state.opacity,
+                    blur: app.state.blur,
                 };
                 app.apply_state_now(next_state, "Saved & applied");
             }
@@ -1692,6 +1700,7 @@ fn handle_delete_key(app: &mut AppState, key: KeyEvent) {
                         theme: fallback,
                         transparent: app.state.transparent,
                         opacity: app.state.opacity,
+                        blur: app.state.blur,
                     };
                     app.apply_state_now(next_state, "Deleted & switched");
                 } else {
@@ -1780,6 +1789,7 @@ fn handle_browse_key(
                     theme: sel,
                     transparent: app.state.transparent,
                     opacity: app.state.opacity,
+                    blur: app.state.blur,
                 };
                 app.apply_state_now(next_state, "Applied");
             }
@@ -1796,6 +1806,7 @@ fn handle_browse_key(
                 theme: app.state.theme.clone(),
                 transparent: !app.state.transparent,
                 opacity: app.state.opacity,
+                blur: app.state.blur,
             };
             app.apply_state_now(next_state, "Transparency toggled");
         }
@@ -1807,8 +1818,43 @@ fn handle_browse_key(
                 theme: app.state.theme.clone(),
                 transparent: if next_op < 1.0 { true } else { app.state.transparent },
                 opacity: next_op,
+                blur: app.state.blur,
             };
             app.apply_state_now(next_state, "Opacity updated");
+        }
+        KeyCode::Char(ch @ ('[' | ']')) => {
+            app.pending_apply_at = None;
+            let next_blur = if ch == '[' {
+                app.state.blur.saturating_sub(4)
+            } else {
+                (app.state.blur + 4).min(128)
+            };
+            if next_blur > 0 {
+                app.last_blur = next_blur;
+            }
+            let next_state = ThemeState {
+                theme: app.state.theme.clone(),
+                transparent: if next_blur > 0 { true } else { app.state.transparent },
+                opacity: app.state.opacity,
+                blur: next_blur,
+            };
+            app.apply_state_now(next_state, "Kitty blur updated");
+        }
+        KeyCode::Char('b') => {
+            app.pending_apply_at = None;
+            let next_blur = if app.state.blur > 0 {
+                app.last_blur = app.state.blur;
+                0
+            } else {
+                app.last_blur.max(32)
+            };
+            let next_state = ThemeState {
+                theme: app.state.theme.clone(),
+                transparent: if next_blur > 0 { true } else { app.state.transparent },
+                opacity: app.state.opacity,
+                blur: next_blur,
+            };
+            app.apply_state_now(next_state, "Kitty blur toggled");
         }
         KeyCode::Char('u') => {
             app.pending_apply_at = None;
@@ -1862,6 +1908,7 @@ fn handle_browse_key(
                         theme: loaded.name,
                         transparent: app.state.transparent,
                         opacity: app.state.opacity,
+                        blur: app.state.blur,
                     };
                     app.apply_state_now(next_state, "Updated");
                 }
@@ -1991,6 +2038,7 @@ pub fn run_tui(paths: ThemePaths) -> Result<i32, String> {
                     theme: sel,
                     transparent: app.state.transparent,
                     opacity: app.state.opacity,
+                    blur: app.state.blur,
                 };
                 app.apply_state_now(next_state, "Live");
             }

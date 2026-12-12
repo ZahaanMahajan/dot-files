@@ -33,6 +33,8 @@ enum Commands {
         #[arg(long)]
         opacity: Option<f64>,
         #[arg(long)]
+        blur: Option<u32>,
+        #[arg(long)]
         dry_run: bool,
     },
     /// Set or toggle shared background transparency.
@@ -41,6 +43,15 @@ enum Commands {
         mode: TransFlag,
         #[arg(long)]
         opacity: Option<f64>,
+        #[arg(long)]
+        blur: Option<u32>,
+        #[arg(long)]
+        dry_run: bool,
+    },
+    /// Set Kitty background blur radius (0 disables blur).
+    Blur {
+        /// Blur radius (0..=128), e.g. 32
+        value: u32,
         #[arg(long)]
         dry_run: bool,
     },
@@ -73,6 +84,7 @@ fn run() -> Result<i32, String> {
         "apply",
         "set",
         "transparent",
+        "blur",
         "tui",
         "ui",
         "studio",
@@ -92,12 +104,13 @@ fn run() -> Result<i32, String> {
             let state = load_state(&paths)?;
             let palette = load_palette(&paths, &state.theme)?;
             println!(
-                "theme={} ({}, {}) transparent={} opacity={:.2}",
+                "theme={} ({}, {}) transparent={} opacity={:.2} blur={}",
                 palette.name,
                 palette.display_name,
                 palette.variant,
                 state.transparent,
-                state.opacity
+                state.opacity,
+                state.blur
             );
             Ok(0)
         }
@@ -122,6 +135,7 @@ fn run() -> Result<i32, String> {
             name,
             transparent,
             opacity,
+            blur,
             dry_run,
         }) => {
             let state = load_state(&paths)?;
@@ -129,6 +143,7 @@ fn run() -> Result<i32, String> {
                 theme: name,
                 transparent: resolve_transparency(state.transparent, transparent),
                 opacity: opacity.unwrap_or(state.opacity),
+                blur: blur.unwrap_or(state.blur),
             }
             .validated()?;
             let palette = apply::apply_theme(&paths, &next_state, dry_run, false)?;
@@ -141,6 +156,7 @@ fn run() -> Result<i32, String> {
         Some(Commands::Transparent {
             mode,
             opacity,
+            blur,
             dry_run,
         }) => {
             let state = load_state(&paths)?;
@@ -148,13 +164,34 @@ fn run() -> Result<i32, String> {
                 theme: state.theme,
                 transparent: resolve_transparency(state.transparent, Some(mode)),
                 opacity: opacity.unwrap_or(state.opacity),
+                blur: blur.unwrap_or(state.blur),
             }
             .validated()?;
             let palette = apply::apply_theme(&paths, &next_state, dry_run, false)?;
             println!(
-                "Transparency {} (opacity={:.2}, theme={})",
+                "Transparency {} (opacity={:.2}, blur={}, theme={})",
                 if next_state.transparent { "ON" } else { "OFF" },
                 next_state.effective_opacity(),
+                next_state.effective_blur(),
+                palette.name
+            );
+            Ok(0)
+        }
+        Some(Commands::Blur { value, dry_run }) => {
+            let state = load_state(&paths)?;
+            let next_state = ThemeState {
+                theme: state.theme,
+                transparent: if value > 0 { true } else { state.transparent },
+                opacity: state.opacity,
+                blur: value,
+            }
+            .validated()?;
+            let palette = apply::apply_theme(&paths, &next_state, dry_run, false)?;
+            println!(
+                "Kitty blur={} (effective={}, transparent={}, theme={})",
+                next_state.blur,
+                next_state.effective_blur(),
+                next_state.transparent,
                 palette.name
             );
             Ok(0)

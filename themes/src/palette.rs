@@ -88,6 +88,7 @@ pub struct ThemeState {
     pub theme: String,
     pub transparent: bool,
     pub opacity: f64,
+    pub blur: u32,
 }
 
 impl Default for ThemeState {
@@ -96,6 +97,7 @@ impl Default for ThemeState {
             theme: "solarized-osaka".to_string(),
             transparent: false,
             opacity: 0.95,
+            blur: 32,
         }
     }
 }
@@ -105,11 +107,18 @@ impl ThemeState {
         if !self.opacity.is_finite() || !(0.1..=1.0).contains(&self.opacity) {
             return Err(format!("Opacity must be between 0.1 and 1.0, got {}", self.opacity));
         }
+        if self.blur > 128 {
+            return Err(format!("Blur must be between 0 and 128, got {}", self.blur));
+        }
         Ok(self)
     }
 
     pub fn effective_opacity(&self) -> f64 {
         if self.transparent { self.opacity } else { 1.0 }
+    }
+
+    pub fn effective_blur(&self) -> u32 {
+        if self.transparent { self.blur } else { 0 }
     }
 }
 
@@ -143,6 +152,7 @@ struct RawState {
     theme: Option<toml::Value>,
     transparent: Option<toml::Value>,
     opacity: Option<toml::Value>,
+    blur: Option<toml::Value>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -291,21 +301,38 @@ pub fn load_state(paths: &ThemePaths) -> Result<ThemeState, String> {
             ));
         }
     };
+    let blur = match raw.blur {
+        None => 32,
+        Some(toml::Value::Integer(i)) if i >= 0 => u32::try_from(i).map_err(|_| {
+            format!(
+                "{}: 'blur' must be an integer between 0 and 128",
+                paths.current_file.display()
+            )
+        })?,
+        Some(_) => {
+            return Err(format!(
+                "{}: 'blur' must be an integer between 0 and 128",
+                paths.current_file.display()
+            ));
+        }
+    };
 
     ThemeState {
         theme,
         transparent,
         opacity,
+        blur,
     }
     .validated()
 }
 
 pub fn save_state(paths: &ThemePaths, state: &ThemeState, dry_run: bool) -> Result<(), String> {
     let content = format!(
-        "theme = \"{}\"\ntransparent = {}\nopacity = {:.2}\n",
+        "theme = \"{}\"\ntransparent = {}\nopacity = {:.2}\nblur = {}\n",
         state.theme,
         if state.transparent { "true" } else { "false" },
-        state.opacity
+        state.opacity,
+        state.blur
     );
     write_text(&paths.current_file, &content, dry_run)
 }
