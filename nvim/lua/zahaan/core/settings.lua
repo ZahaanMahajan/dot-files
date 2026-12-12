@@ -44,7 +44,16 @@ vim.opt.hlsearch = true
 vim.opt.backup = false
 vim.opt.showcmd = true
 vim.opt.cmdheight = 0
-vim.opt.laststatus = 1
+vim.opt.laststatus = 3
+vim.opt.fillchars = {
+	horiz = "─",
+	horizup = "┴",
+	horizdown = "┬",
+	vert = "│",
+	vertleft = "┤",
+	vertright = "├",
+	verthoriz = "┼",
+}
 vim.opt.expandtab = true
 vim.opt.scrolloff = 12
 vim.opt.backupskip = { "/tmp/*", "/private/tmp/*" }

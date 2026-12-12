@@ -15,6 +15,7 @@ return {
 		require("lualine").setup({
 			options = {
 				theme = theme_mod.lualine_theme(),
+				globalstatus = true,
 			},
 			sections = {
 				lualine_a = {

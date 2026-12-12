@@ -35,7 +35,7 @@ return {
 		-- Diagnostics config
 		vim.diagnostic.config({
 			virtual_text = false,
-			float = { border = "single" },
+			float = { border = "rounded" },
 			signs = {
 				text = {
 					[vim.diagnostic.severity.ERROR] = "✖",
@@ -47,6 +47,9 @@ return {
 		})
 
 		-- Float window theme alignment
+		pcall(function()
+			require("lspconfig.ui.windows").default_options.border = "rounded"
+		end)
 		local set_hl_for_floating_window = function()
 			require("zahaan.theme").apply_float_highlights()
 		end
@@ -60,7 +63,9 @@ return {
 		vim.api.nvim_create_autocmd("LspAttach", {
 			callback = function(args)
 				local bufnr = args.buf
-				vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = bufnr, desc = "Hover docs" })
+				vim.keymap.set("n", "K", function()
+					vim.lsp.buf.hover({ border = "rounded" })
+				end, { buffer = bufnr, desc = "Hover docs" })
 				vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { buffer = bufnr, desc = "Smart rename" })
 				vim.keymap.set({ "n", "v" }, "gf", vim.lsp.buf.code_action, { buffer = bufnr, desc = "Code actions" })
 				vim.keymap.set(
