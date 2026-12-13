@@ -244,6 +244,14 @@ function M.apply_float_highlights(t)
 	hl(0, "FloatFooter", { fg = c.fg_muted, bg = float_bg })
 end
 
+function M.apply_indent_highlights(t)
+	t = t or M.get()
+	local c = t.colors
+	local hl = vim.api.nvim_set_hl
+	hl(0, "IblIndent", { fg = c.border, nocombine = true })
+	hl(0, "IblScope", { fg = c.cyan, nocombine = true })
+end
+
 function M.apply_alignment_highlights(t)
 	t = t or M.get()
 	local c = t.colors
@@ -303,6 +311,7 @@ function M.apply_alignment_highlights(t)
 	hl(0, "LspInfoBorder", { fg = c.border_active, bg = float_bg })
 
 	M.apply_float_highlights(t)
+	M.apply_indent_highlights(t)
 end
 
 function M.apply_fallback_highlights(t)

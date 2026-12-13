@@ -167,6 +167,7 @@ theme apply                           # Re-apply current.toml after palette edit
 | :--- | :--- |
 | **PlemolJP Console NF** (Nerd Font) | Alacritty, Kitty, WezTerm, Neovim, tmux, Starship, Superfile |
 | **Rust toolchain (`rustc` / `cargo` 1.88+)** | Building [`themes/`](themes/Cargo.toml) (`theme` CLI & `ratatui` TUI) |
+| **Neovim 0.11+** | Core editor (`vim.lsp.config` / `vim.lsp.enable`) |
 | **Node.js 18+**, **`ripgrep` (`rg`)**, **`fd`** | Neovim LSP servers & Telescope search |
 | **`lazygit`**, **`git-delta`** | In-editor Git TUI (`<leader>gg`) & syntax-highlighted diffs |
 | **Starship**, **tmux**, **Superfile (`spf`)**, **K9s**, **Sofka**, **htop** | Shell & TUI components |
