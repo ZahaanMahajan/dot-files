@@ -7,8 +7,14 @@ return {
 		{
 			"rcarriga/nvim-notify",
 			opts = function()
+				local icons = require("zahaan.core.icons")
 				return {
 					background_colour = require("zahaan.theme").get().colors.bg,
+					icons = {
+						ERROR = vim.trim(icons.diagnostics.Error),
+						WARN = vim.trim(icons.diagnostics.Warn),
+						INFO = vim.trim(icons.diagnostics.Info),
+					},
 				}
 			end,
 		},

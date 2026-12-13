@@ -1,22 +1,21 @@
 -- lua/zahaan/plugins/mason.lua --
 return {
-	"williamboman/mason.nvim",
-	dependencies = {
-		"williamboman/mason-lspconfig.nvim",
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
-	},
-	config = function()
-		local mason = require("mason")
-		local mason_lspconfig = require("mason-lspconfig")
-		local mason_tool_installer = require("mason-tool-installer")
-
-		mason.setup({
+	{
+		"williamboman/mason.nvim",
+		opts = {
 			ui = {
 				border = "rounded",
 			},
-		})
-
-		mason_lspconfig.setup({
+		},
+		config = function(_, opts)
+			require("mason").setup(opts)
+		end,
+	},
+	{
+		"williamboman/mason-lspconfig.nvim",
+		dependencies = { "williamboman/mason.nvim" },
+		opts_extend = { "ensure_installed" },
+		opts = {
 			ensure_installed = {
 				"angularls",
 				"lua_ls",
@@ -25,15 +24,25 @@ return {
 				"html",
 			},
 			automatic_installation = true,
-		})
-
-		mason_tool_installer.setup({
+		},
+		config = function(_, opts)
+			require("mason-lspconfig").setup(opts)
+		end,
+	},
+	{
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		dependencies = { "williamboman/mason.nvim" },
+		opts_extend = { "ensure_installed" },
+		opts = {
 			ensure_installed = {
 				"prettier",
 				"stylua",
 				"eslint_d",
 				"prettierd",
 			},
-		})
-	end,
+		},
+		config = function(_, opts)
+			require("mason-tool-installer").setup(opts)
+		end,
+	},
 }

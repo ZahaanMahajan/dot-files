@@ -5,9 +5,10 @@ return {
 		"hrsh7th/cmp-nvim-lsp",
 	},
 	enabled = true,
-	config = function()
+	config = function(_, opts)
 		local cmp_nvim_lsp = require("cmp_nvim_lsp")
 		local capabilities = cmp_nvim_lsp.default_capabilities()
+		local icons = require("zahaan.core.icons")
 
 		-- Add Helm filetype detection so template files are treated right
 		vim.filetype.add({
@@ -21,27 +22,16 @@ return {
 			},
 		})
 
-		-- Update your yamlls configuration to attach to BOTH normal yaml and helm files
-		vim.lsp.config("yamlls", {
-			filetypes = { "yaml", "helm" }, -- Added "helm" here
-			settings = {
-				yaml = {
-					format = { enable = true, bracketSpacing = false },
-				},
-			},
-		})
-		vim.lsp.enable("yamlls")
-
 		-- Diagnostics config
 		vim.diagnostic.config({
 			virtual_text = false,
 			float = { border = "rounded" },
 			signs = {
 				text = {
-					[vim.diagnostic.severity.ERROR] = "✖",
-					[vim.diagnostic.severity.WARN] = "",
-					[vim.diagnostic.severity.HINT] = "󰠠",
-					[vim.diagnostic.severity.INFO] = "",
+					[vim.diagnostic.severity.ERROR] = icons.diagnostics.Error,
+					[vim.diagnostic.severity.WARN] = icons.diagnostics.Warn,
+					[vim.diagnostic.severity.HINT] = icons.diagnostics.Hint,
+					[vim.diagnostic.severity.INFO] = icons.diagnostics.Info,
 				},
 			},
 		})
@@ -79,7 +69,15 @@ return {
 		})
 
 		-- Server configs using new vim.lsp.config API
-		local servers = {
+		local servers = vim.tbl_deep_extend("force", {
+			yamlls = {
+				filetypes = { "yaml", "helm" },
+				settings = {
+					yaml = {
+						format = { enable = true, bracketSpacing = false },
+					},
+				},
+			},
 			ts_ls = {},
 			html = {},
 			angularls = {
@@ -99,12 +97,19 @@ return {
 					},
 				},
 			},
-		}
+		}, (opts and opts.servers) or {})
 
+		local setup = (opts and opts.setup) or {}
 		for server, config in pairs(servers) do
-			config.capabilities = capabilities
-			vim.lsp.config(server, config)
-			vim.lsp.enable(server)
+			if config ~= false then
+				local server_config = vim.tbl_deep_extend("force", {
+					capabilities = capabilities,
+				}, type(config) == "table" and config or {})
+				if not (setup[server] and setup[server](server, server_config)) then
+					vim.lsp.config(server, server_config)
+					vim.lsp.enable(server)
+				end
+			end
 		end
 	end,
 }

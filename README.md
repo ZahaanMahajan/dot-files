@@ -136,7 +136,7 @@ theme apply                           # Re-apply current.toml after palette edit
 | [Alacritty](alacritty/alacritty.toml) | GPU terminal with `PlemolJP Console NF` importing generated `theme.toml` | [`alacritty/alacritty.toml`](alacritty/alacritty.toml) |
 | [Kitty](kitty/kitty.conf) | GPU terminal with powerline tabs, remote control & `SIGUSR1` live reload | [`kitty/kitty.conf`](kitty/kitty.conf) |
 | [WezTerm](wezterm/README.md) | GPU terminal loading `theme.lua` with automatic reload watch | [`wezterm/wezterm.lua`](wezterm/wezterm.lua) |
-| [Neovim](nvim/README.md) | `lazy.nvim` IDE with LSP, Treesitter, Telescope, Noice & `zahaan.theme` | [`nvim/`](nvim/README.md) |
+| [Neovim](nvim/README.md) | `lazy.nvim` IDE with modular LSPs, Treesitter, Diffview, Lazygit & `zahaan.theme` | [`nvim/`](nvim/README.md) |
 | [tmux](tmux/README.md) | TrueColor multiplexer (`RGB`/`Tc`/`Su`), Vim pane keys & synced statusline | [`tmux/tmux.conf`](tmux/tmux.conf) |
 | [Starship](starship/README.md) | Nerd Font + Kubernetes prompt powered by generated `[palettes.current]` | [`starship/base.toml`](starship/base.toml) |
 | [Superfile](superfile/README.md) | Multi-panel Vim file manager (`spf`) with synced `current` theme & previews | [`superfile/`](superfile/README.md) |
@@ -151,7 +151,7 @@ theme apply                           # Re-apply current.toml after palette edit
 ## Tool Highlights
 
 - **Terminals ([Alacritty](alacritty/alacritty.toml), [Kitty](kitty/kitty.conf), [WezTerm](wezterm/README.md))**: Shared **`PlemolJP Console NF`** font, synchronized color palettes, and unified background opacity.
-- **[Neovim](nvim/README.md)**: Built on `lazy.nvim` with LSP (`ts_ls`, `yamlls`/Helm, CSS, HTML, Lua, etc.), Treesitter, Telescope, `noice.nvim`, `incline.nvim`, and `lualine`. `zahaan.theme` loads curated colorschemes when selected or renders a full pure-Lua palette (`zahaan-palette`) offline, with `:ThemeReload` and `FocusGained` auto-reload.
+- **[Neovim](nvim/README.md)**: Built on `lazy.nvim` with core LSPs (`ts_ls`, `yamlls`/Helm, CSS, HTML, Angular, Lua), modular `extras/lang/` packs (`dartls`, `gopls`, `pyright`), centralized `zahaan.core.icons`, Treesitter, Telescope, `noice.nvim`, `diffview.nvim`, `Snacks.lazygit` (`nvim-remote` sync), and `lualine`. `zahaan.theme` loads curated colorschemes when selected or renders a full pure-Lua palette (`zahaan-palette`) offline, with `:ThemeReload` and `FocusGained` auto-reload.
 - **[tmux](tmux/README.md)**: Configured with `tmux-256color` and full 24-bit TrueColor (`RGB`/`Tc`) + undercurl passthrough for Alacritty, Kitty, and WezTerm, Vim pane navigation (`prefix + h/j/k/l`), and a powerline status bar synced with the active theme.
 - **[Starship](starship/README.md)**: Combines [starship/base.toml](starship/base.toml) (Nerd Font glyphs + Kubernetes context/namespace) with generated `[palettes.current]` so every prompt segment emits exact theme colors.
 - **[Superfile](superfile/README.md), [K9s](k9s/config.yaml), [Sofka](sofka/config.toml) & [htop](htop/htoprc)**: All TUI tools track the active theme and transparency state cleanly while preserving functional keybinds, aliases, and meter layouts.
@@ -168,6 +168,7 @@ theme apply                           # Re-apply current.toml after palette edit
 | **PlemolJP Console NF** (Nerd Font) | Alacritty, Kitty, WezTerm, Neovim, tmux, Starship, Superfile |
 | **Rust toolchain (`rustc` / `cargo` 1.88+)** | Building [`themes/`](themes/Cargo.toml) (`theme` CLI & `ratatui` TUI) |
 | **Node.js 18+**, **`ripgrep` (`rg`)**, **`fd`** | Neovim LSP servers & Telescope search |
+| **`lazygit`**, **`git-delta`** | In-editor Git TUI (`<leader>gg`) & syntax-highlighted diffs |
 | **Starship**, **tmux**, **Superfile (`spf`)**, **K9s**, **Sofka**, **htop** | Shell & TUI components |
 | **`uinput`** kernel module | KMonad |
 

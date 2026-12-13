@@ -27,9 +27,9 @@ gui:
       - "#b58900"
 git:
   autoFetch: false
-  pagers:
+  diffRenderers:
     - colorArg: always
-      pager: delta --dark --syntax-theme="Solarized (dark)" --paging=never
+      command: delta --dark --syntax-theme="Solarized (dark)" --paging=never
 customCommands:
   - key: "C"
     command: "claude -p '/commit' --allowedTools 'Bash(git commit:*)' 'Bash(git add:*)'"

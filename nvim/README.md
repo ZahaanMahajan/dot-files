@@ -69,24 +69,31 @@ brew install neovim
 └── lua/
     └── zahaan/
         ├── core/
+        │   ├── icons.lua        # Centralized Nerd Font glyphs (diagnostics, kinds, git, dap)
         │   ├── init.lua         # Loads settings.lua and keymaps.lua
         │   ├── settings.lua     # Vim options (tabs, search, encoding, etc.)
         │   └── keymaps.lua      # General key mappings (no plugins)
-        ├── lazy.lua             # Bootstraps and configures lazy.nvim
+        ├── lazy.lua             # Bootstraps and configures lazy.nvim (imports plugins + extras/lang)
         └── plugins/
-            ├── colors.lua       # Gruvbox colorscheme
+            ├── colors.lua       # Theme integration (zahaan.theme)
             ├── comment.lua      # Smart commenting
-            ├── editor.lua       # Flash, git, Telescope (extended), mini.hipatterns
+            ├── editor.lua       # Flash, diffview.nvim, git.nvim
+            ├── extras/lang/     # Modular per-language LSP + Mason + Treesitter packs
+            │   ├── dart.lua     # Dart / Flutter (dartls)
+            │   ├── go.lua       # Go (gopls)
+            │   └── python.lua   # Python (pyright)
             ├── indent.lua       # Indent guide lines
-            ├── lualine-nvim.lua # Status line
-            ├── mason.lua        # LSP server & tool installer
+            ├── lualine.lua      # Status line
+            ├── mason.lua        # LSP server & tool installer (supports opts_extend)
+            ├── noice.lua        # Cmdline, notifications & LSP doc UI
             ├── none-ls.lua      # Formatting (prettierd, stylua)
             ├── nvim-autopairs.lua # Auto-close brackets/quotes
             ├── nvim-cmp.lua     # Completion engine
-            ├── nvim-lspconfig.lua # LSP client config
-            ├── nvim-tree.lua    # File explorer sidebar
-            ├── telescope.lua    # Fuzzy finder (base keybindings)
-            └── treesitter.lua   # Syntax highlighting & AST parsing
+            ├── nvim-lspconfig.lua # LSP client config (merges extras/lang/*.lua)
+            ├── nvim-tree.lua    # File explorer sidebar (disabled by default)
+            ├── telescope.lua    # Fuzzy finder
+            ├── treesitter.lua   # Syntax highlighting & AST parsing
+            └── ui.lua           # snacks.nvim (dashboard + Lazygit nvim-remote integration)
 ```
 
 ---
@@ -214,7 +221,7 @@ A sidebar file tree with:
 [Treesitter](https://github.com/nvim-treesitter/nvim-treesitter) provides accurate, fast syntax highlighting by parsing source code into an AST (abstract syntax tree) instead of using regex patterns.
 
 Languages installed automatically:
-`vimdoc`, `javascript`, `typescript`, `lua`, `ruby`, `html`, `tsx`, `bash`, `markdown`, `markdown_inline`
+`vimdoc`, `javascript`, `typescript`, `lua`, `ruby`, `html`, `tsx`, `bash`, `markdown`, `markdown_inline`, plus any parsers added by `plugins/extras/lang/*.lua` (`dart`, `go`, `gomod`, `gowork`, `gosum`, `python`).
 
 Additional parsers can be installed with `:TSInstall <language>`.
 
@@ -228,22 +235,28 @@ Enables IDE-like features (go-to-definition, hover docs, rename, diagnostics) by
 
 **Configured servers:**
 
-| Server | Language |
-|--------|---------|
-| `ts_ls` | TypeScript / JavaScript |
-| `html` | HTML |
-| `cssls` | CSS / SCSS / Less |
-| `angularls` | Angular (detects `angular.json`) |
-| `lua_ls` | Lua (with Neovim runtime awareness) |
+| Server | Language | Source |
+|--------|----------|--------|
+| `ts_ls` | TypeScript / JavaScript | `plugins/nvim-lspconfig.lua` |
+| `html` | HTML | `plugins/nvim-lspconfig.lua` |
+| `cssls` | CSS / SCSS / Less | `plugins/nvim-lspconfig.lua` |
+| `angularls` | Angular (detects `angular.json`) | `plugins/nvim-lspconfig.lua` |
+| `lua_ls` | Lua (with Neovim runtime awareness) | `plugins/nvim-lspconfig.lua` |
+| `yamlls` | YAML & Helm templates | `plugins/nvim-lspconfig.lua` |
+| `dartls` | Dart / Flutter (uses SDK `dart` binary) | `plugins/extras/lang/dart.lua` |
+| `gopls` | Go modules & standalone `.go` files | `plugins/extras/lang/go.lua` |
+| `pyright` | Python projects & standalone `.py` files | `plugins/extras/lang/python.lua` |
 
-**Diagnostic signs:**
+Adding a new `<lang>.lua` file in `lua/zahaan/plugins/extras/lang/` automatically extends `nvim-lspconfig`, `mason-lspconfig`, and `nvim-treesitter` (`opts_extend`).
+
+**Diagnostic signs** (sourced from `zahaan.core.icons`):
 
 | Severity | Sign |
 |----------|------|
-| Error | `✖` |
-| Warning | `` |
-| Hint | `󰠠` |
-| Info | `` |
+| Error | `` |
+| Warning | `` |
+| Hint | `` |
+| Info | `` |
 
 Virtual text (inline inline error messages) is disabled — diagnostics appear only in the sign column and when you explicitly open a float with `<leader>d`.
 
@@ -265,7 +278,7 @@ Virtual text (inline inline error messages) is disabled — diagnostics appear o
 
 [Mason](https://github.com/williamboman/mason.nvim) is a package manager for LSP servers, DAP adapters, linters, and formatters. It runs inside Neovim and manages binaries in `~/.local/share/nvim/mason/`.
 
-**Auto-installed LSP servers:** `angularls`, `lua_ls`, `ts_ls`, `cssls`, `html`
+**Auto-installed LSP servers:** `angularls`, `lua_ls`, `ts_ls`, `cssls`, `html` (plus `gopls` and `pyright` via `extras/lang/`).
 
 **Auto-installed tools:** `prettier`, `stylua`, `eslint_d`, `prettierd`
 
@@ -301,7 +314,7 @@ Manage everything with `:Mason`.
 3. **Buffer** — words already in the current buffer
 4. **Path** — file system paths
 
-Completion icons come from `lspkind.nvim` (VS Code-style pictograms).
+Completion icons come from `zahaan.core.icons` (`icons.kinds`) via `lspkind.nvim`, and the popup ellipsis uses `icons.misc.dots`.
 
 **Completion keybindings** (active in Insert mode when the menu is open):
 
@@ -364,22 +377,20 @@ Draws a `|` character at each indentation level so you can visually track nested
 
 ---
 
-### Git Integration — `git.nvim`
+### Git Integration — `diffview.nvim`, `Snacks.lazygit` & `git.nvim`
 
-**File:** `plugins/editor.lua`
+**Files:** `plugins/editor.lua`, `plugins/ui.lua`
 
-| Key | Action |
-|-----|--------|
-| `<leader>gb` | Show git blame for current line |
-| `<leader>go` | Open current file/line in the browser (GitHub) |
-
----
-
-### Color Highlighting — `mini.hipatterns`
-
-**File:** `plugins/editor.lua`
-
-Highlights HSL color values in source files (e.g. `hsl(210, 50%, 50%)`) with a background color matching the actual color. Useful when editing CSS or design tokens.
+| Key | Tool | Action |
+|-----|------|--------|
+| `<leader>gd` | `diffview.nvim` | Toggle side-by-side before/after diff with changed-files tree (`<Up>`/`<Down>` live preview, `q` to close) |
+| `<leader>gh` | `diffview.nvim` | Git history for current file |
+| `<leader>gH` | `diffview.nvim` | Git history for repository |
+| `<leader>gg` | `snacks.nvim` | Open Lazygit floating TUI (`nvim-remote` sync on `e`) |
+| `<leader>gl` | `snacks.nvim` | Open Lazygit repository log |
+| `<leader>gf` | `snacks.nvim` | Open Lazygit current file history |
+| `<leader>gb` | `git.nvim` | Show git blame for current line |
+| `<leader>go` | `git.nvim` | Open current file/line in the browser (GitHub) |
 
 ---
 
@@ -391,6 +402,7 @@ These keybindings are always active (no plugin required).
 
 | Key | Mode | Action |
 |-----|------|--------|
+| `<Esc>` / `q` | Normal | Clear search highlights (`:nohlsearch`) |
 | `x` | Normal | Delete character without copying to register |
 | `dw` | Normal | Delete word backwards without copying to register |
 | `+` | Normal | Increment number under cursor (`Ctrl+A`) |

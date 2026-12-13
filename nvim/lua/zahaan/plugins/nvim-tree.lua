@@ -12,6 +12,7 @@ return {
 
 		-- change color for arrows in tree to active theme accent
 		local c = require("zahaan.theme").get().colors
+		local icons = require("zahaan.core.icons")
 		vim.api.nvim_set_hl(0, "NvimTreeFolderArrowClosed", { fg = c.cyan })
 		vim.api.nvim_set_hl(0, "NvimTreeFolderArrowOpen", { fg = c.cyan })
 
@@ -101,10 +102,10 @@ return {
 				enable = true,
 				show_on_dirs = true,
 				icons = {
-					hint = "",
-					info = "",
-					warning = "",
-					error = "",
+					hint = vim.trim(icons.diagnostics.Hint),
+					info = vim.trim(icons.diagnostics.Info),
+					warning = vim.trim(icons.diagnostics.Warn),
+					error = vim.trim(icons.diagnostics.Error),
 				},
 			},
 		})

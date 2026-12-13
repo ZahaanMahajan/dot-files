@@ -3,6 +3,7 @@ return {
 	event = { "BufReadPost", "BufNewFile" },
 	build = ":TSUpdate",
 	enabled = true,
+	opts_extend = { "ensure_installed" },
 	opts = {
 		ensure_installed = {
 			"vimdoc",

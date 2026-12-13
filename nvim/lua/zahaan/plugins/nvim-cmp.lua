@@ -17,6 +17,7 @@ return {
 		local luasnip = require("luasnip")
 
 		local lspkind = require("lspkind")
+		local icons = require("zahaan.core.icons")
 
 		local has_words_before = function()
 			unpack = unpack or table.unpack
@@ -88,7 +89,8 @@ return {
 			formatting = {
 				format = lspkind.cmp_format({
 					maxwidth = 50,
-					ellipsis_char = "...",
+					ellipsis_char = icons.misc.dots,
+					symbol_map = vim.tbl_map(vim.trim, icons.kinds),
 				}),
 			},
 		})
