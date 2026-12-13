@@ -2,6 +2,10 @@
 local keymap = vim.keymap
 local opts = { noremap = true, silent = true }
 
+-- Clear search highlights with Esc or q
+keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear search highlight" })
+keymap.set("n", "q", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear search highlight" })
+
 -- Dismiss all notifications (toasts in the top-right)
 keymap.set("n", "<leader>un", function()
 	require("notify").dismiss({ silent = true, pending = true })
