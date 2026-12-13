@@ -72,7 +72,7 @@ brew install neovim
         │   ├── icons.lua        # Centralized Nerd Font glyphs (diagnostics, kinds, git, dap)
         │   ├── init.lua         # Loads settings.lua and keymaps.lua
         │   ├── settings.lua     # Vim options (tabs, search, encoding, etc.)
-        │   └── keymaps.lua      # General key mappings (no plugins)
+        │   └── keymaps.lua      # Single source of truth for all general & plugin keymaps
         ├── lazy.lua             # Bootstraps and configures lazy.nvim (imports plugins + extras/lang)
         └── plugins/
             ├── colors.lua       # Theme integration (zahaan.theme)
@@ -126,7 +126,7 @@ brew install neovim
 
 | Command | What it does |
 |---------|-------------|
-| `:Lazy` | Open the plugin UI |
+| `:Lazy` / `<leader>l` | Open the plugin UI |
 | `:Lazy update` | Update all plugins |
 | `:Lazy install` | Install any missing plugins |
 | `:Lazy sync` | Update + clean unused plugins |
@@ -282,7 +282,7 @@ Virtual text (inline inline error messages) is disabled — diagnostics appear o
 
 **Auto-installed tools:** `prettier`, `stylua`, `eslint_d`, `prettierd`
 
-Manage everything with `:Mason`.
+Manage everything with `:Mason` or `<leader>cm`.
 
 ---
 
@@ -394,9 +394,9 @@ Draws a `|` character at each indentation level so you can visually track nested
 
 ---
 
-## General Keybindings (`keymaps.lua`)
+## Keybindings (`keymaps.lua`)
 
-These keybindings are always active (no plugin required).
+[keymaps.lua](lua/zahaan/core/keymaps.lua) is the single source of truth for **all** general and plugin keymaps (every plugin file sources its `keys` / `keymaps` / `mappings` from `zahaan.core.keymaps`). The general bindings below are always active without any plugin:
 
 ### Editing
 

@@ -2,6 +2,7 @@
 return {
 	{
 		"williamboman/mason.nvim",
+		keys = require("zahaan.core.keymaps").mason,
 		opts = {
 			ui = {
 				border = "rounded",

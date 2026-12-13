@@ -52,19 +52,7 @@ return {
 		-- Keymaps on LSP attach
 		vim.api.nvim_create_autocmd("LspAttach", {
 			callback = function(args)
-				local bufnr = args.buf
-				vim.keymap.set("n", "K", function()
-					vim.lsp.buf.hover({ border = "rounded" })
-				end, { buffer = bufnr, desc = "Hover docs" })
-				vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { buffer = bufnr, desc = "Smart rename" })
-				vim.keymap.set({ "n", "v" }, "gf", vim.lsp.buf.code_action, { buffer = bufnr, desc = "Code actions" })
-				vim.keymap.set(
-					"n",
-					"<leader>d",
-					vim.diagnostic.open_float,
-					{ buffer = bufnr, desc = "Line diagnostics" }
-				)
-				vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr, desc = "Go to definition" })
+				require("zahaan.core.keymaps").setup_lsp(args.buf)
 			end,
 		})
 
