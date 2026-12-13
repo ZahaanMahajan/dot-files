@@ -67,7 +67,8 @@ A modular Neovim configuration built on **lazy.nvim**, synced across 26 themes v
             └── extras/lang/         # Modular per-language LSP + Mason + Treesitter packs
                 ├── dart.lua         # Dart / Flutter (dartls)
                 ├── go.lua           # Go (gopls)
-                └── python.lua       # Python (pyright)
+                ├── python.lua       # Python (pyright)
+                └── rust.lua         # Rust (rust_analyzer + crates.nvim)
 ```
 
 ---
@@ -101,11 +102,12 @@ A modular Neovim configuration built on **lazy.nvim**, synced across 26 themes v
 - Applies consistent floating window borders, split separators, Diffview/Git, and `IblIndent`/`IblScope` highlights; reloads automatically on `FocusGained` or manually via `:ThemeReload`.
 
 ### LSP & Modular Language Packs (`nvim-lspconfig.lua`, `mason.lua`, `treesitter.lua`, `extras/lang/`)
-- **Core LSPs** ([`nvim-lspconfig.lua`](lua/zahaan/plugins/nvim-lspconfig.lua)): `ts_ls`, `html`, `cssls`, `angularls`, `lua_ls`, `yamlls` (YAML + Helm templates via `/templates/` or `Chart.yaml`).
+- **Core LSPs** ([`nvim-lspconfig.lua`](lua/zahaan/plugins/nvim-lspconfig.lua)): `ts_ls`, `html`, `cssls`, `angularls`, `lua_ls`, `yamlls` (YAML + Helm templates via `/templates/` or `Chart.yaml`), plus `:LspInfo` and `:LspRestart` commands.
 - **Modular Language Packs** ([`plugins/extras/lang/`](lua/zahaan/plugins/extras/lang/)):
   - [`dart.lua`](lua/zahaan/plugins/extras/lang/dart.lua): `dart` Treesitter parser + `dartls` (uses `dart language-server` from your Flutter/Dart SDK).
   - [`go.lua`](lua/zahaan/plugins/extras/lang/go.lua): `go`/`gomod`/`gowork`/`gosum` parsers + Mason `gopls` (`gofumpt`, `staticcheck`, `completeUnimported`, `usePlaceholders`).
   - [`python.lua`](lua/zahaan/plugins/extras/lang/python.lua): `python` parser + Mason `pyright` (`diagnosticMode = "openFilesOnly"`).
+  - [`rust.lua`](lua/zahaan/plugins/extras/lang/rust.lua): `rust`/`toml` parsers + system `rust_analyzer` (`/usr/bin/rust-analyzer` with `rust-src`) + `crates.nvim` for `Cargo.toml`.
 - **Adding a new language:** Drop a `<lang>.lua` file in `lua/zahaan/plugins/extras/lang/` defining `nvim-treesitter`, `mason-lspconfig.nvim` (optional), and `neovim/nvim-lspconfig` (`opts.servers`). Both `mason.lua` and `treesitter.lua` use `opts_extend = { "ensure_installed" }`.
 - **Diagnostic signs:** Sourced from [`core/icons.lua`](lua/zahaan/core/icons.lua) (`Error`, `Warn`, `Hint`, `Info`); inline virtual text is off in favor of `<leader>d` rounded floats.
 
