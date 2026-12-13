@@ -56,6 +56,27 @@ return {
 			end,
 		})
 
+		-- Convenience aliases for Neovim 0.12's :checkhealth vim.lsp and :lsp restart
+		pcall(vim.api.nvim_create_user_command, "LspInfo", function()
+			vim.cmd("checkhealth vim.lsp")
+		end, { desc = "Show active and configured LSP clients" })
+
+		pcall(vim.api.nvim_create_user_command, "LspRestart", function(cmd_opts)
+			if cmd_opts.args ~= "" then
+				vim.cmd("lsp restart " .. cmd_opts.args)
+			else
+				vim.cmd("lsp restart")
+			end
+		end, {
+			nargs = "?",
+			complete = function()
+				return vim.tbl_map(function(c)
+					return c.name
+				end, vim.lsp.get_clients())
+			end,
+			desc = "Restart active LSP clients",
+		})
+
 		-- Server configs using new vim.lsp.config API
 		local servers = vim.tbl_deep_extend("force", {
 			yamlls = {
