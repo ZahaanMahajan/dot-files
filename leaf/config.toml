@@ -1,0 +1,14 @@
+theme = "current"
+
+[themes.my-theme]
+base = "ocean"        # Optional: inherit from a preset
+syntax = "base16-ocean.dark" # Optional: syntect syntax theme
+
+[themes.my-theme.ui]
+content_bg = "#1e1e1e"
+status_bg = "blue"
+toc_bg = [30, 30, 30] # RGB array supported
+
+[themes.my-theme.markdown]
+heading_1 = "magenta"
+link_text = "#ff00ff"

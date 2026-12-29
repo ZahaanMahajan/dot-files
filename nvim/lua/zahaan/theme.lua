@@ -452,7 +452,7 @@ function M.apply_fallback_highlights(t)
 	hl(0, "@markup.raw", { fg = c.green })
 	hl(0, "@markup.list", { fg = c.yellow })
 
-	-- Telescope, Cmp, Noice, Notify, Bufferline, NvimTree, Snacks, RenderMarkdown
+	-- Telescope, Cmp, Noice, Notify, Bufferline, NvimTree, Snacks
 	hl(0, "TelescopeNormal", { fg = c.fg, bg = bg_alt })
 	hl(0, "TelescopeBorder", { fg = c.border_active, bg = bg_alt })
 	hl(0, "TelescopeTitle", { fg = c.on_accent, bg = c.blue, bold = true })
@@ -480,11 +480,6 @@ function M.apply_fallback_highlights(t)
 	hl(0, "SnacksDashboardKey", { fg = c.yellow, bold = true })
 	hl(0, "SnacksDashboardIcon", { fg = c.blue })
 	hl(0, "SnacksDashboardDesc", { fg = c.fg_emphasis })
-
-	hl(0, "RenderMarkdownH1Bg", { fg = c.blue, bg = c.bg_alt, bold = true })
-	hl(0, "RenderMarkdownH2Bg", { fg = c.cyan, bg = c.bg_alt, bold = true })
-	hl(0, "RenderMarkdownH3Bg", { fg = c.green, bg = c.bg_alt, bold = true })
-	hl(0, "RenderMarkdownCode", { bg = c.bg_alt })
 end
 
 local function configure_plugin_options(t)

@@ -65,6 +65,14 @@ M.mason = {
 }
 
 -- ============================================================
+-- Markdown Preview (nleaf)
+-- ============================================================
+M.nleaf = {
+	{ "<leader>mp", "<cmd>NLeaf<cr>", desc = "Markdown preview (Leaf)" },
+	{ "<leader>mi", "<Plug>(NLeafImage)", desc = "Open image under cursor" },
+}
+
+-- ============================================================
 -- Lazygit (snacks.nvim)
 -- ============================================================
 local function run_lazygit(fn)
