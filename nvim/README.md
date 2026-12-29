@@ -53,13 +53,13 @@ A modular Neovim configuration built on **lazy.nvim**, synced across 26 themes v
             ├── indent.lua           # indent-blankline.nvim (scope start/end + guides)
             ├── lualine.lua          # Minimal global statusline
             ├── mason.lua            # Mason + mason-lspconfig + mason-tool-installer
+            ├── nleaf.lua            # Leaf terminal Markdown preview (raw editing)
             ├── noice.lua            # Cmdline popup, LSP doc borders & nvim-notify
             ├── none-ls.lua          # Format-on-save (prettierd, stylua)
             ├── nvim-autopairs.lua   # Treesitter-aware auto-pairs
             ├── nvim-cmp.lua         # Autocompletion + LuaSnip
             ├── nvim-lspconfig.lua   # Core LSPs + merges extras/lang/*.lua
             ├── nvim-tree.lua        # File explorer sidebar (disabled by default)
-            ├── render-markdown.lua  # Inline Markdown rendering
             ├── telescope.lua        # Fuzzy finder + fzf-native + file-browser
             ├── terminal.lua         # toggleterm.nvim (horizontal, float, vertical)
             ├── treesitter.lua       # AST syntax highlighting & indentation
@@ -119,7 +119,7 @@ A modular Neovim configuration built on **lazy.nvim**, synced across 26 themes v
 - **Statusline & Tabline:** `lualine.lua` (global minimal statusline showing unsaved indicator + filename) + `bufferline.lua` (`tabs` mode) + `filename.lua` (`incline.nvim` floating filename badge).
 - **Cmdline & Notifications (`noice.lua`):** Centered rounded `cmdline_popup`, rounded hover docs, and `nvim-notify` toasts using `icons.diagnostics`.
 - **Indent Guides (`indent.lua`):** `indent-blankline.nvim` (`ibl`) renders `│` indent lines and highlights the active Treesitter scope start and end (`IblIndent` / `IblScope` synced in `theme.lua`).
-- **Markdown (`render-markdown.lua`):** Renders headings, lists, and code blocks inline in Normal/Command/Terminal modes.
+- **Markdown (`nleaf.lua`):** Edits Markdown as raw text in Neovim and previews it live in the external `leaf` TUI (`<leader>mp`, `<leader>mi`).
 - **Commenting & Pairs:** `Comment.nvim` (JSX/TSX-aware via `nvim-ts-context-commentstring`) and `nvim-autopairs` (Treesitter + `nvim-cmp` aware).
 - **Navigation (`editor.lua`, `telescope.lua`):** `flash.nvim` (`s` jump) and `telescope.nvim` (`fzf-native` + `file-browser`).
 - **Terminal (`terminal.lua`):** `toggleterm.nvim` with persistent horizontal, floating (rounded), and vertical terminals.
@@ -179,6 +179,7 @@ All general and plugin keymaps are defined in [`lua/zahaan/core/keymaps.lua`](lu
 | `<C-/>` or `<C-_>` | Toggle terminal |
 | `<leader>th` / `<leader>tf` / `<leader>tv` | Horizontal / float / vertical terminal |
 | `<Esc><Esc>` | Exit terminal mode |
+| `<leader>mp` / `<leader>mi` | Open Leaf Markdown preview / open image under cursor |
 
 ### Git (`diffview.nvim`, `Snacks.lazygit`, `git.nvim`)
 | Key | Action |

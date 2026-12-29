@@ -45,6 +45,9 @@ htop/htop_history
 strapi/
 virt-viewer/
 nvim.craftzdog/
+Android Open Source Project/
+blender/
+uv/
 
 
 
@@ -87,6 +90,7 @@ mimeapps.list
 /k9s/skins/current.yaml
 /kitty/font.conf
 /kitty/theme.conf
+/leaf/themes/current.toml
 /nvim/lua/zahaan/theme_current.lua
 /sofka/config.toml
 /starship/starship.toml
